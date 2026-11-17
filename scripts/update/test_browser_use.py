@@ -110,6 +110,7 @@ class BrowserUseUpdateTests(unittest.TestCase):
         output = "/gnu/store/vw3ml5g0yy64a2hrrxr39387xban4v27-uv-0.10.12\n"
         with mock.patch.dict(browser_use.os.environ, {}, clear=True), \
              mock.patch.object(browser_use.shutil, "which", return_value=None), \
+             mock.patch.object(browser_use.Path, "is_file", return_value=True), \
              mock.patch.object(browser_use.subprocess, "check_output",
                                return_value=output) as build:
             executable = browser_use.uv_executable()
