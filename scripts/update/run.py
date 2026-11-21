@@ -244,11 +244,6 @@ def prepare_script(pkg):
         "codex-cargo": "codex.py",
         "cargo-lock": "codex.py",
         "dae-go": "dae.py",
-        "hermes": "hermes.py",
-        "hermes-dependent": "hermes.py",
-        "browser-use": "browser_use.py",
-        "uv-profile": "browser_use.py",
-        "camofox": "camofox.py",
         "pi": "pi.py",
     }.get(adapter, "prepare.py")
 

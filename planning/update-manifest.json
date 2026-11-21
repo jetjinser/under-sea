@@ -128,12 +128,25 @@
         "channel": "channels.scm",
         "policy": "Python runtime and build dependencies resolve from the pinned Guix channel; the two compatibility overrides are hash-pinned in marimo-deps.scm.",
         "inputs": [
-          "python-uv-build", "python-click", "python-docutils",
-          "python-itsdangerous", "python-jedi", "loro", "python-markdown",
-          "python-msgspec-0.22", "python-multipart", "python-narwhals",
-          "python-packaging", "python-psutil", "python-pygments",
-          "python-pymdown-extensions-10.21", "python-pyyaml", "python-pyzmq",
-          "python-starlette", "python-tomlkit", "python-uvicorn",
+          "python-uv-build",
+          "python-click",
+          "python-docutils",
+          "python-itsdangerous",
+          "python-jedi",
+          "loro",
+          "python-markdown",
+          "python-msgspec-0.22",
+          "python-multipart",
+          "python-narwhals",
+          "python-packaging",
+          "python-psutil",
+          "python-pygments",
+          "python-pymdown-extensions-10.21",
+          "python-pyyaml",
+          "python-pyzmq",
+          "python-starlette",
+          "python-tomlkit",
+          "python-uvicorn",
           "python-websockets"
         ],
         "overrides": "modules/under-sea/packages/marimo-deps.scm"
@@ -243,10 +256,26 @@
         "source_lock": "modules/under-sea/packages/seafile-lock.scm",
         "policy": "Native and Python inputs are pinned by the Guix channel. The client uses its separate libsearpc 3.2.0 source/hash from seafile-lock.scm.",
         "inputs": [
-          "autoconf", "automake", "intltool", "libtool", "pkg-config",
-          "vala", "argon2", "bash-minimal", "curl", "glib", "jansson",
-          "libevent", "libsearpc 3.2.0", "libwebsockets", "openssl",
-          "python", "sqlite", "util-linux:lib", "zlib", "python-future"
+          "autoconf",
+          "automake",
+          "intltool",
+          "libtool",
+          "pkg-config",
+          "vala",
+          "argon2",
+          "bash-minimal",
+          "curl",
+          "glib",
+          "jansson",
+          "libevent",
+          "libsearpc 3.2.0",
+          "libwebsockets",
+          "openssl",
+          "python",
+          "sqlite",
+          "util-linux:lib",
+          "zlib",
+          "python-future"
         ]
       },
       "tests": [
@@ -279,10 +308,27 @@
         "source_lock": "modules/under-sea/packages/seafile-lock.scm",
         "policy": "Native runtime/build inputs are pinned by the Guix channel. The server uses a separate libsearpc 3.3.0 commit/hash from seafile-lock.scm; do not replace with the client's 3.2.0.",
         "inputs": [
-          "autoconf", "automake", "libtool", "pkg-config", "gettext-minimal",
-          "which", "python", "vala", "libsearpc 3.3.0", "jansson",
-          "libevent", "openssl", "sqlite", "curl", "glib", "zlib",
-          "argon2", "libjwt", "hiredis", "libarchive", "util-linux"
+          "autoconf",
+          "automake",
+          "libtool",
+          "pkg-config",
+          "gettext-minimal",
+          "which",
+          "python",
+          "vala",
+          "libsearpc 3.3.0",
+          "jansson",
+          "libevent",
+          "openssl",
+          "sqlite",
+          "curl",
+          "glib",
+          "zlib",
+          "argon2",
+          "libjwt",
+          "hiredis",
+          "libarchive",
+          "util-linux"
         ]
       },
       "tests": [
@@ -362,8 +408,15 @@
         "policy": "ROCm/compiler inputs resolve from the pinned Guix channel; the bundled llama.cpp source is pinned by commit and SHA-256 in strata-lock.scm.",
         "inputs": [
           "llama.cpp@3cf03257f219afbe7334045ff7c6a06ac68c627d",
-          "clang-rocm", "rocm-device-libs", "rocm-hip-runtime", "rocr-runtime",
-          "hipblas", "hipblas-common", "rocblas", "hipblaslt", "gcc-toolchain@14"
+          "clang-rocm",
+          "rocm-device-libs",
+          "rocm-hip-runtime",
+          "rocr-runtime",
+          "hipblas",
+          "hipblas-common",
+          "rocblas",
+          "hipblaslt",
+          "gcc-toolchain@14"
         ]
       },
       "hash_format": "base16",
@@ -517,7 +570,7 @@
         "parent": "pi",
         "inherits": "modules/under-sea/packages/pi-node-lock.scm",
         "additional_inputs": [
-          "bun-for-hermes@1.4.2 (prebuilt, pinned hash; human-reviewed)"
+          "bun-bootstrap@1.4.2 (prebuilt, pinned hash; human-reviewed)"
         ]
       }
     },
@@ -602,7 +655,12 @@
         "inherits": "modules/under-sea/packages/codex-lock.scm",
         "channel": "channels.scm",
         "policy": "Inherits the locked Codex base, dependent voice-host and exact patched zsh components. Installation smoke verifies both packaged resource links and runs their version/build-identity entrypoints.",
-        "additional_inputs": ["codex-base from codex-lock.scm", "codex-voice-host", "codex-zsh", "channels.scm"]
+        "additional_inputs": [
+          "codex-base from codex-lock.scm",
+          "codex-voice-host",
+          "codex-zsh",
+          "channels.scm"
+        ]
       }
     },
     "codex-session-patcher": {
@@ -662,9 +720,15 @@
         "channel": "channels.scm",
         "policy": "The packaged Z3-backed ivy and ivy_check workflows use channel-pinned Guix Python/Z3 dependencies. The C++ ivyc backend and its upstream submodules are explicitly outside this package's supported scope.",
         "inputs": [
-          "python", "python-setuptools", "python-wheel", "python-ply",
-          "python-pyparsing", "python-tarjan", "python-pydot",
-          "python-ordered-set", "z3"
+          "python",
+          "python-setuptools",
+          "python-wheel",
+          "python-ply",
+          "python-pyparsing",
+          "python-tarjan",
+          "python-pydot",
+          "python-ordered-set",
+          "z3"
         ]
       },
       "independent": true
@@ -692,7 +756,10 @@
         "kind": "guix-inputs",
         "policy": "No npm packages are used by the package build. The build uses channel-pinned Guix inputs.",
         "channel": "channels.scm",
-        "inputs": ["node", "node-typescript"]
+        "inputs": [
+          "node",
+          "node-typescript"
+        ]
       },
       "tests": [
         "make build EXPR='(@ (under-sea packages vimium-c) vimium-c)'",
@@ -723,7 +790,12 @@
         "channel": "channels.scm",
         "source_lock": "modules/under-sea/packages/codex-sdk-lock.scm",
         "policy": "SDK npm and MCP sources are exact fixed-output origins; the SDK build is offline and imports the compiled ESM entrypoint during the package check.",
-        "inputs": ["node", "python", "esbuild-for-hermes", "codex"]
+        "inputs": [
+          "node",
+          "python",
+          "esbuild-node-0.28.1",
+          "codex"
+        ]
       }
     },
     "codex-voice-host": {
@@ -750,7 +822,11 @@
         "inherits": "modules/under-sea/packages/codex-lock.scm",
         "channel": "channels.scm",
         "policy": "The release Cargo.lock and vendored source closure inherit Codex's exact source; channel-pinned ALSA, Opus, GStreamer and audio processing inputs are declared. Package installation runs a framed hello/ready/close/closed smoke without audio devices.",
-        "additional_inputs": ["Rust 1.95 and channels.scm", "ALSA, Opus, GStreamer, CPAL, Rubato, Sonora", "scripts/smoke-codex-voice-host.py"]
+        "additional_inputs": [
+          "Rust 1.95 and channels.scm",
+          "ALSA, Opus, GStreamer, CPAL, Rubato, Sonora",
+          "scripts/smoke-codex-voice-host.py"
+        ]
       }
     },
     "codex-code-mode-host": {
@@ -780,7 +856,14 @@
         "source_lock": "modules/under-sea/packages/codex-v8-lock.scm",
         "channel": "channels.scm",
         "policy": "The Codex release Cargo closure and extra rusty_v8 GN crate archives are hash-pinned; Codex 0.166.0's V8 152.2 source uses a hash-pinned crates.io snapshot with the fork's member-alignment patch, and its ICU 78.1 data archive is generated from hash-pinned sources. Rust, Clang/LLVM 23, GN, Ninja and bindgen follow channels.scm. The full Codex package check runs codex-code-mode-host --help from the packaged resource link.",
-        "additional_inputs": ["Rust 1.95", "Clang/LLVM 23 and clang-runtime-23", "GN and Ninja", "rust-bindgen-cli", "codex-icu-data", "glib"]
+        "additional_inputs": [
+          "Rust 1.95",
+          "Clang/LLVM 23 and clang-runtime-23",
+          "GN and Ninja",
+          "rust-bindgen-cli",
+          "codex-icu-data",
+          "glib"
+        ]
       }
     },
     "helium": {
@@ -835,7 +918,10 @@
         "channel": "channels.scm",
         "source_lock": "modules/under-sea/packages/codex-zsh-lock.scm",
         "policy": "Exact zsh commit and EXEC_WRAPPER patch hash are pinned; build inputs follow the pinned Guix zsh recipe. The package check verifies zsh --version and invokes EXEC_WRAPPER with an external command.",
-        "additional_inputs": ["channel-pinned zsh build inputs", "Codex zsh source and EXEC_WRAPPER patch"]
+        "additional_inputs": [
+          "channel-pinned zsh build inputs",
+          "Codex zsh source and EXEC_WRAPPER patch"
+        ]
       }
     },
     "qwenimage": {
@@ -930,403 +1016,11 @@
         "kind": "guix-inputs",
         "channel": "channels.scm",
         "policy": "The dependent wrapper consumes its source-locked toolkit and channel-pinned Guix bash/docker-cli/docker-compose inputs. Container image versions remain external runtime policy.",
-        "inputs": ["bash-minimal", "docker-cli", "docker-compose"]
-      }
-    },
-    "camofox-browser": {
-      "module": "camofox-browser",
-      "package": "camofox-browser-for-hermes",
-      "pin": "modules/under-sea/packages/camofox-pin.scm",
-      "pin_module": "camofox-pin",
-      "version_symbol": "%camofox-version",
-      "source_symbol": "%camofox-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "jo-inc/camofox-browser",
-        "tag_regex": "^v[0-9]"
-      },
-      "adapter": "camofox",
-      "autonomy": "L3",
-      "independent": true,
-      "tag_template": "v{version}",
-      "tests": [
-        "make camofox-browser"
-      ],
-      "lock": {
-        "kind": "generated-node",
-        "script": "scripts/lock-camofox.py",
-        "output": "modules/under-sea/packages/camofox-node-lock.scm",
-        "inventory": "planning/camofox-node-inventory.json"
-      }
-    },
-    "hermes-agent": {
-      "module": "hermes",
-      "pin": "modules/under-sea/packages/hermes-lock.scm",
-      "pin_module": "hermes-lock",
-      "version_symbol": "%hermes-release",
-      "source_symbol": "%hermes-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "NousResearch/hermes-agent",
-        "tag_regex": "^v[0-9]{4}\\.[0-9]",
-        "version_regex": "^v(.+)$"
-      },
-      "autonomy": "L3",
-      "tag_template": "v{version}",
-      "package": "hermes-agent",
-      "adapter": "hermes",
-      "independent": true,
-      "tests": [
-        "make hermes-agent",
-        "hermes --help",
-        "hermes --version",
-        "hermes-agent --help"
-      ],
-      "package_version_symbol": "%hermes-version",
-      "native_payloads": [
-        "cryptography",
-        "jiter",
-        "nemo-relay",
-        "pillow-heif",
-        "pydantic-core",
-        "pyyaml",
-        "watchfiles"
-      ],
-      "dependents": [
-        {
-          "module": "hermes",
-          "package": "hermes-agent-interfaces"
-        },
-        {
-          "module": "hermes-browser-backends",
-          "package": "hermes-browser-backend-playwright"
-        }
-      ],
-      "lock": {
-        "kind": "source-derived-python-rust",
-        "script": "scripts/lock-hermes.py",
-        "output": "modules/under-sea/packages/hermes-lock.scm"
-      },
-      "dependent_locks": [
-        {
-          "module": "hermes-interfaces-lock",
-          "target": "modules/under-sea/packages/hermes-interfaces-lock.scm",
-          "extras": [
-            "acp",
-            "mcp",
-            "web",
-            "google",
-            "youtube",
-            "homeassistant",
-            "uvloop"
-          ],
-          "package_module": "hermes",
-          "package": "hermes-agent-interfaces"
-        },
-        {
-          "module": "hermes-integrations-lock",
-          "target": "modules/under-sea/packages/hermes-integrations-lock.scm",
-          "extras": [
-            "all",
-            "anthropic",
-            "azure-identity",
-            "bedrock",
-            "daytona",
-            "dingtalk",
-            "exa",
-            "fal",
-            "feishu",
-            "firecrawl",
-            "google-chat",
-            "honcho",
-            "matrix",
-            "mem0",
-            "messaging",
-            "modal",
-            "otlp",
-            "parallel-web",
-            "supermemory",
-            "teams",
-            "vercel",
-            "vertex",
-            "wecom"
-          ],
-          "verify": false,
-          "package_module": "hermes",
-          "package": "hermes-agent-integrations"
-        },
-        {
-          "module": "hermes-full-audio-lock",
-          "target": "modules/under-sea/packages/hermes-full-audio-lock.scm",
-          "extras": [
-            "all",
-            "anthropic",
-            "azure-identity",
-            "bedrock",
-            "daytona",
-            "dingtalk",
-            "edge-tts",
-            "exa",
-            "fal",
-            "feishu",
-            "firecrawl",
-            "google-chat",
-            "honcho",
-            "matrix",
-            "mem0",
-            "messaging",
-            "mistral",
-            "modal",
-            "otlp",
-            "parallel-web",
-            "supermemory",
-            "teams",
-            "tts-premium",
-            "vercel",
-            "vertex",
-            "voice",
-            "wake",
-            "wecom"
-          ],
-          "python_components": "planning/archive/hermes-audio-components.json",
-          "source_audits": [
-            "planning/archive/hermes-porcupine-source-audit.json"
-          ],
-          "record_unbuildable": true,
-          "verify": false,
-          "package_module": "hermes-audio",
-          "package": "hermes-agent-audio"
-        }
-      ]
-    },
-    "hermes-agent-integrations": {
-      "module": "hermes",
-      "pin": "modules/under-sea/packages/hermes-lock.scm",
-      "pin_module": "hermes-lock",
-      "version_symbol": "%hermes-release",
-      "source_symbol": "%hermes-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "NousResearch/hermes-agent",
-        "tag_regex": "^v[0-9]{4}\\.[0-9]",
-        "version_regex": "^v(.+)$"
-      },
-      "autonomy": "L3",
-      "tag_template": "v{version}",
-      "package": "hermes-agent-integrations",
-      "adapter": "hermes-dependent",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make hermes-agent-integrations",
-        "scripts/verify-runtime-imports.sh (includes joint onnxruntime,sherpa_onnx import)",
-        "scripts/verify-phase7.sh (Hermes integrations checks)"
-      ],
-      "lock": {
-        "kind": "dependent",
-        "parent": "hermes-agent",
-        "inherits": "modules/under-sea/packages/hermes-lock.scm",
-        "output": "modules/under-sea/packages/hermes-integrations-lock.scm",
-        "policy": "Regenerated from the matching parent dependent_locks profile in the same staged Hermes source transaction; build and installed runtime/CLI smokes pass."
-      }
-    },
-    "hermes-agent-interfaces": {
-      "module": "hermes",
-      "pin": "modules/under-sea/packages/hermes-lock.scm",
-      "pin_module": "hermes-lock",
-      "version_symbol": "%hermes-release",
-      "source_symbol": "%hermes-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "NousResearch/hermes-agent",
-        "tag_regex": "^v[0-9]{4}\\.[0-9]",
-        "version_regex": "^v(.+)$"
-      },
-      "autonomy": "L3",
-      "tag_template": "v{version}",
-      "package": "hermes-agent-interfaces",
-      "adapter": "dependent",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make hermes-agent-interfaces",
-        "hermes-acp --check",
-        "hermes --version"
-      ],
-      "lock": {
-        "kind": "dependent",
-        "parent": "hermes-agent",
-        "inherits": "modules/under-sea/packages/hermes-lock.scm",
-        "source_lock": "modules/under-sea/packages/hermes-interfaces-lock.scm",
-        "profile_extras": [
-          "acp",
-          "mcp",
-          "web",
-          "google",
-          "youtube",
-          "homeassistant",
-          "uvloop"
-        ],
-        "policy": "The ACP/MCP/dashboard profile has 102 hash-pinned Python sdists and 764 Cargo crates. Its generated Python source inventory, including versions, URLs and SHA-256 hashes, reproduces from the pinned Hermes release. The build compiles these sources offline; ACP check passes after install.",
-        "additional_inputs": [
-          "ACP/MCP/dashboard source profile from hermes-interfaces-lock.scm",
-          "Guix-channel Rust/Python build toolchain"
-        ]
-      }
-    },
-    "hermes-agent-audio": {
-      "module": "hermes-audio",
-      "pin": "modules/under-sea/packages/hermes-lock.scm",
-      "pin_module": "hermes-lock",
-      "version_symbol": "%hermes-release",
-      "source_symbol": "%hermes-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "NousResearch/hermes-agent",
-        "tag_regex": "^v[0-9]{4}\\.[0-9]",
-        "version_regex": "^v(.+)$"
-      },
-      "autonomy": "L3",
-      "tag_template": "v{version}",
-      "package": "hermes-agent-audio",
-      "adapter": "hermes-dependent",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make hermes-agent-audio",
-        "scripts/verify-runtime-imports.sh (includes joint onnxruntime,sherpa_onnx import)",
-        "scripts/verify-phase7.sh (audio Porcupine import check)"
-      ],
-      "lock": {
-        "kind": "dependent",
-        "parent": "hermes-agent",
-        "inherits": "modules/under-sea/packages/hermes-lock.scm",
-        "output": "modules/under-sea/packages/hermes-full-audio-lock.scm",
-        "policy": "Regenerated from the matching parent dependent_locks profile in the same staged Hermes source transaction; source-built ONNX Runtime uses protobuf-lite so its Python binding and Sherpa can coexist in one process. L3 is gated on full lock review, offline build, joint onnxruntime+sherpa_onnx runtime import, Hermes functional check, native/audio imports, and device-free Porcupine import. Hardware/device checks remain separate."
-      }
-    },
-    "hermes-agent-browser-backend-playwright": {
-      "module": "hermes-browser-backends",
-      "pin": "modules/under-sea/packages/hermes-lock.scm",
-      "pin_module": "hermes-lock",
-      "version_symbol": "%hermes-release",
-      "source_symbol": "%hermes-source",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "github",
-        "repo": "NousResearch/hermes-agent",
-        "tag_regex": "^v[0-9]{4}\\.[0-9]",
-        "version_regex": "^v(.+)$"
-      },
-      "autonomy": "L3",
-      "tag_template": "v{version}",
-      "package": "hermes-browser-backend-playwright",
-      "adapter": "dependent",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make hermes-browser-backend-playwright",
-        "make verify-browser",
-        "hermes-browser-playwright --help"
-      ],
-      "lock": {
-        "kind": "guix-inputs",
-        "channel": "channels.scm",
-        "policy": "The wrapper, Playwright Core 1.50.0 and source-built ungoogled Chromium resolve from the pinned Guix channel. The VM integration test launches Chromium through Playwright, loads a page, and checks its title; browser downloads are disabled.",
         "inputs": [
           "bash-minimal",
-          "node-playwright-core@1.50.0",
-          "ungoogled-chromium"
+          "docker-cli",
+          "docker-compose"
         ]
-      }
-    },
-    "hermes-agent-browser-backend-browser-use": {
-      "module": "hermes-browser-use",
-      "pin": "modules/under-sea/packages/hermes-browser-lock.scm",
-      "pin_module": "hermes-browser-lock",
-      "version_symbol": "%browser-use-version",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "pypi",
-        "project": "browser-use"
-      },
-      "autonomy": "L3",
-      "package": "hermes-browser-backend-browser-use",
-      "adapter": "browser-use",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make verify-browser-use"
-      ],
-      "lock": {
-        "kind": "source-derived-python-rust",
-        "candidate": true,
-        "script": "scripts/lock-hermes-browser.py",
-        "module": "hermes-browser-lock",
-        "output": "modules/under-sea/packages/hermes-browser-lock.scm",
-        "lockfile": "planning/hermes-browser-use-plan/uv.lock",
-        "version_symbol": "%browser-use-version",
-        "project": "planning/hermes-browser-use-plan/pyproject.toml",
-        "root": "browser-use",
-        "uv_version": "0.10.12",
-        "extras": [
-          "examples",
-          "aws",
-          "oci",
-          "video"
-        ],
-        "components": "planning/archive/hermes-browser-components.json",
-        "cargo_lock_overrides": "planning/archive/tiktoken-cargo-overrides.json",
-        "policy": "The independent PyPI browser-use source and its exact transitive source closure are regenerated from a synthetic uv project. The generated uv.lock is checked in; the version symbol and browser-use sdist hash are emitted together. The package remains dependent on Hermes for its runtime wrapper and on source-built Chromium."
-      }
-    },
-    "hermes-agent-browser-backend-camoufox": {
-      "module": "hermes-camoufox",
-      "pin": "modules/under-sea/packages/hermes-camoufox-lock.scm",
-      "pin_module": "hermes-camoufox-lock",
-      "version_symbol": "%camoufox-version",
-      "hash_format": "base16",
-      "upstream": {
-        "type": "pypi",
-        "project": "camoufox"
-      },
-      "autonomy": "L3",
-      "package": "hermes-browser-backend-camoufox",
-      "adapter": "uv-profile",
-      "independent": false,
-      "depends_on": "hermes-agent",
-      "tests": [
-        "make verify-camoufox"
-      ],
-      "lock": {
-        "kind": "source-derived-python-with-prebuilt-browser",
-        "candidate": true,
-        "script": "scripts/lock-hermes-browser.py",
-        "module": "hermes-camoufox-lock",
-        "output": "modules/under-sea/packages/hermes-camoufox-lock.scm",
-        "lockfile": "planning/hermes-camoufox-plan/uv.lock",
-        "project": "planning/hermes-camoufox-plan/pyproject.toml",
-        "root": "camoufox",
-        "version_symbol": "%camoufox-version",
-        "uv_version": "0.10.12",
-        "extras": [
-          "geoip",
-          "gui"
-        ],
-        "components": "planning/archive/hermes-camoufox-components.json",
-        "prebuilt_exception": "planning/precompiled-exceptions.json",
-        "additional_inputs": [
-          "playwright-for-hermes",
-          "ua-parser-builtins-for-hermes",
-          "fpgen-model-for-hermes",
-          "camoufox-browser-for-hermes 156.0.1-beta.36 (prebuilt exception)"
-        ],
-        "policy": "The controller's independent PyPI project and geoip/gui dependency profile are regenerated through the channel-pinned uv adapter; wheel-only components and fpgen model data are explicit inputs. The paired Firefox browser remains an explicitly reviewed prebuilt exception at 156.0.1-beta.36. L3 requires reviewing browser/controller compatibility and passing verify-camoufox."
       }
     },
     "agent-cat": {

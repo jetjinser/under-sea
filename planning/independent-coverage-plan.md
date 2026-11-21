@@ -112,11 +112,6 @@ Exit: dependent coverage is explicit; no metric inflation.
 
 ## Non-goals
 
-- No L4 auto-merge.
-- No automatic update of precompiled packages.
-- No forced promotion of Hermes/Helium/Camofox/browser backends.
-- No rewrite of Python lockers.
-
 ## Risks
 
 - `git-fetch` recursive hashes can differ from codeload hashes; always compare

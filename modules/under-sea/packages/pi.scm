@@ -16,11 +16,11 @@
   #:use-module (under-sea packages bun)
   #:use-module (under-sea packages pi-lock)
   #:use-module (under-sea packages pi-node-lock)
-  #:use-module (under-sea packages hermes-esbuild)
-  #:use-module (under-sea packages hermes-quickjs-wasi)
-  #:use-module (under-sea packages hermes-photon-wasm)
-  #:use-module (under-sea packages hermes-undici)
-  #:use-module (under-sea packages hermes-node-native))
+  #:use-module (under-sea packages node-esbuild)
+  #:use-module (under-sea packages quickjs-wasi)
+  #:use-module (under-sea packages photon-wasm)
+  #:use-module (under-sea packages node-undici)
+  #:use-module (under-sea packages node-native))
 
 (define %pi-typescript
   ;; TS 7 ships only a native Go compiler binary; substitute the self-contained
@@ -40,9 +40,8 @@
     (source %pi-source)
     (build-system gnu-build-system)
     (native-inputs (list node python-minimal patchelf))
-    (inputs (list node bash-minimal esbuild-for-hermes-0282 lightningcss-for-hermes
-                  quickjs-wasi-for-hermes photon-wasm-for-hermes-node
-                  undici-for-hermes libxcb))
+    (inputs (list node bash-minimal esbuild-node-0.28.2 lightningcss-node
+                  quickjs-wasi photon-wasm-node undici-node libxcb))
     (arguments
      (list
       #:modules '((guix build gnu-build-system) (guix build utils) (ice-9 match))
@@ -70,7 +69,7 @@
                 (invoke "tar" "xf" #$%pi-typescript "-C" typescript
                         "--strip-components=1")
                 (mkdir-p (string-append esbuild "/bin"))
-                (symlink #$(file-append esbuild-for-hermes-0282 "/bin/esbuild")
+                (symlink #$(file-append esbuild-node-0.28.2 "/bin/esbuild")
                          (string-append esbuild "/bin/esbuild"))
                 (call-with-output-file (string-append esbuild "/package.json")
                   (lambda (port)
@@ -91,16 +90,16 @@
                        ("node_modules/@esbuild/linux-x64"
                         . ,(string-append (getcwd) "/providers/@esbuild/linux-x64"))
                        ("node_modules/lightningcss-linux-x64-gnu"
-                        . ,(string-append (assoc-ref inputs "lightningcss-for-hermes")
+                        . ,(string-append (assoc-ref inputs "lightningcss-node")
                                           "/lib/node_modules/lightningcss-linux-x64-gnu"))
                        ("node_modules/quickjs-wasi"
-                        . ,(string-append (assoc-ref inputs "quickjs-wasi-for-hermes")
+                        . ,(string-append (assoc-ref inputs "quickjs-wasi")
                                           "/lib/node_modules/quickjs-wasi"))
                        ("node_modules/@silvia-odwyer/photon-node"
-                        . ,(string-append (assoc-ref inputs "photon-wasm-for-hermes-node")
+                        . ,(string-append (assoc-ref inputs "photon-wasm-node")
                                           "/lib/node_modules/@silvia-odwyer/photon-node"))
                        ("node_modules/undici"
-                        . ,(string-append (assoc-ref inputs "undici-for-hermes")
+                        . ,(string-append (assoc-ref inputs "undici-node")
                                           "/lib/node_modules/undici"))))
                     (display "}" port))))
               (invoke "python3"
@@ -172,7 +171,7 @@ esbuild, installing the coding-agent CLI as @command{pi}.")
     (version %pi-version)
     (source #f)
     (build-system trivial-build-system)
-    (inputs (list pi bun-for-hermes bash-minimal))
+    (inputs (list pi bun-bootstrap bash-minimal))
     (arguments
      (list
       #:modules '((guix build utils))
@@ -181,7 +180,7 @@ esbuild, installing the coding-agent CLI as @command{pi}.")
           (use-modules (guix build utils))
           (let* ((out (assoc-ref %outputs "out"))
                  (pi (assoc-ref %build-inputs "pi"))
-                 (bun (assoc-ref %build-inputs "bun-for-hermes"))
+                 (bun (assoc-ref %build-inputs "bun-bootstrap"))
                  (bash (assoc-ref %build-inputs "bash-minimal"))
                  (root (string-append pi "/lib/pi"))
                  (coding-agent (string-append root "/packages/coding-agent"))

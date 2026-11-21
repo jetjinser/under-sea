@@ -7,7 +7,7 @@
 ;;;
 ;;; node-pty is the only native dependency.  Its npm platform package ships a
 ;;; prebuilt .node, so it is excluded from the runtime lock and replaced with
-;;; the source-built binding from node-pty-for-hermes.
+;;; the source-built node-pty binding.
 (define-module (under-sea packages rea)
   #:use-module (guix packages)
   #:use-module (guix gexp)
@@ -19,7 +19,7 @@
   #:use-module (gnu packages linux)
   #:use-module (gnu packages node)
   #:use-module (gnu packages python)
-  #:use-module (under-sea packages hermes-node)
+  #:use-module (under-sea packages node-pty)
   #:use-module (under-sea packages rea-lock)
   #:use-module (under-sea packages rea-source-lock))
 
@@ -69,7 +69,7 @@
   #~(begin
       (mkdir-p #$dir)
       (copy-file
-       #$(file-append node-pty-for-hermes
+       #$(file-append node-pty-source
                       "/lib/node_modules/node-pty/build/Release/pty.node")
        (string-append #$dir "/pty.node"))
       (chmod (string-append #$dir "/pty.node") #o755)

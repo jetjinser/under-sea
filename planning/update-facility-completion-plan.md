@@ -62,9 +62,6 @@ For every package exposed in README/STATUS, record:
 - reason for any L0/L1 exemption;
 - owner/review requirement.
 
-Start with the user-facing set, not the internal Hermes dependency family.
-Internal `%...` and `python-hermes-*` packages are excluded by rule.
-
 `make update-audit` should:
 
 - enumerate the declared user-facing package list;
@@ -89,15 +86,6 @@ handles dependency/build changes.
 ## Workstream 3: L3 lock families
 
 Implement or harden adapters per family, reusing existing lockers:
-
-- **Bun**: kilocode, opencode-v1/v2, and any Bun-based Pi/Hermes package that
-  is not precompiled.
-- **Go**: SeaweedFS first, then other Go packages after inventory.
-- **Cargo**: Loro and Rust-based CLIs such as codex/agent-browser if their
-  Cargo locks are reproducible.
-- **Python sdist + native crates**: Loro-style packages.
-- **Precompiled**: Ghidra, Electron/Hermes payloads, Bun bootstrap, proprietary
-  clients stay L0/L1 and are never auto-merged.
 
 Each L3 package needs:
 

@@ -13,15 +13,9 @@ class PrepareScriptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "generic pin-only updater is unsafe"):
             run.prepare_script({"adapter": "dependent"})
 
-    def test_lock_aware_adapters_select_their_update_scripts(self):
-        self.assertEqual(run.prepare_script({"adapter": "hermes-dependent"}),
-                         "hermes.py")
-        self.assertEqual(run.prepare_script({"adapter": "browser-use"}),
-                         "browser_use.py")
-        self.assertEqual(run.prepare_script({"adapter": "uv-profile"}),
-                         "browser_use.py")
-        self.assertEqual(run.prepare_script({"adapter": "camofox"}),
-                         "camofox.py")
+    def test_generic_adapters_use_their_update_scripts(self):
+        self.assertEqual(run.prepare_script({"adapter": "bun"}), "bun.py")
+        self.assertEqual(run.prepare_script({"adapter": "pypi"}), "prepare.py")
 
 
 if __name__ == "__main__":

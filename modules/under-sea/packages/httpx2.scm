@@ -9,7 +9,7 @@
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
-  #:use-module (under-sea packages hermes-build-tools)
+  #:use-module (under-sea packages python-uv-build-tools)
   #:use-module (under-sea packages python-uv)
   #:export (python-httpcore2-2.16
             python-httpx2-2.16))
@@ -31,7 +31,7 @@
     (arguments (uv-dynamic-version-arguments "2.16.0"))
     (native-inputs (list python-hatchling
                          python-hatch-fancy-pypi-readme
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (propagated-inputs (list python-h11
                              python-truststore
                              python-anyio
@@ -61,7 +61,7 @@ HTTP/2 and truststore support.")
     (arguments (uv-dynamic-version-arguments "2.16.0"))
     (native-inputs (list python-hatchling
                          python-hatch-fancy-pypi-readme
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (propagated-inputs (list python-anyio
                              python-httpcore2-2.16
                              python-idna

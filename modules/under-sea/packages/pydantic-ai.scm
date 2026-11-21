@@ -10,7 +10,7 @@
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
-  #:use-module (under-sea packages hermes-build-tools)
+  #:use-module (under-sea packages python-uv-build-tools)
   #:use-module (under-sea packages python-uv)
   #:use-module (under-sea packages httpx2)
   #:export (python-logfire-api
@@ -58,7 +58,7 @@ logfire SDK.")
     (build-system pyproject-build-system)
     (arguments (uv-dynamic-version-arguments "0.1.13"))
     (native-inputs (list python-hatchling
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (propagated-inputs (list python-httpx2-2.16 python-pydantic))
     (home-page "https://github.com/pydantic/genai-prices")
     (synopsis "Model pricing data for generative AI APIs")
@@ -83,7 +83,7 @@ pricing metadata used by pydantic-ai.")
     (arguments (uv-dynamic-version-arguments "2.4.1"))
     (native-inputs (list python-hatchling
                          python-pdm-backend
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (home-page "https://github.com/griffe/griffelib")
     (synopsis "API compatibility analysis library")
     (description "griffelib detects breaking changes in Python APIs and is
@@ -106,7 +106,7 @@ used by pydantic-ai's compatibility tooling.")
     (build-system pyproject-build-system)
     (arguments (uv-dynamic-version-arguments "2.61.0"))
     (native-inputs (list python-hatchling
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (propagated-inputs (list python-anyio
                              python-httpx
                              python-logfire-api
@@ -134,7 +134,7 @@ used by pydantic-ai agents.")
     (build-system pyproject-build-system)
     (arguments (uv-dynamic-version-arguments "2.61.0"))
     (native-inputs (list python-hatchling
-                         python-hermes-uv-dynamic-versioning))
+                         python-uv-dynamic-versioning))
     (propagated-inputs (list python-anyio
                              python-genai-prices
                              python-griffelib

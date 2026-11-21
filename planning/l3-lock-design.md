@@ -31,25 +31,12 @@ an L3 lock by itself.
 
 Every L3 manifest entry must declare one of these lock kinds:
 
-```json
-"lock": {
-  "kind": "upstream",
-  "script": "scripts/lock-hermes.py",
-  "output": "modules/under-sea/packages/hermes-lock.scm"
-}
-```
-
 ### 1. `upstream`
 
 The upstream project ships a real dependency lock (`uv.lock`,
 `package-lock.json`, `Cargo.lock`, `go.sum`, `bun.lock`, ...).  The adapter
 regenerates it from the exact source archive and verifies the checked-in
 origin file byte-for-byte.
-
-Examples: `pi` and `hermes-agent`. Vimium C uses the explicit `guix-inputs`
-policy: the build does not use npm packages and instead consumes channel-pinned
-`node` and `node-typescript` inputs. Its prior npm archive candidate was
-removed after confirming that the package build never used it.
 
 ### 2. `generated-node`
 
@@ -61,8 +48,6 @@ of source origins.  The adapter must:
 3. reject native archives (`*.node`, ELF, WASM) unless the package has an
    explicit source-built replacement;
 4. write the generated origin module atomically.
-
-Examples: `pi` (done), `camofox-browser` (done), `vimium-c` (candidate).
 
 ### 3. `channel`
 
@@ -118,10 +103,6 @@ Add a test that every `autonomy: L3` entry has a valid lock kind, and every
 
 ## Implementation workstreams
 
-### A. Node locks: camofox, vimium-c
-
-**camofox-browser (complete, L3)**
-
 - 169 runtime origins reproduce from the pinned source.
 - The pinned-channel build and post-install `/health` smoke pass.
 - See `STATUS.md` for the substitute use during the final build.
@@ -134,22 +115,6 @@ Add a test that every `autonomy: L3` entry has a valid lock kind, and every
 - Guix `--check`, manifest reference checks, and the 2.12.3 output version
   pass. The unused 160-archive candidate lock, generator and inventory were
   removed.
-
-### B. Hermes lock regeneration (complete)
-
-`scripts/update/hermes.py` now fetches and safely extracts the release archive,
-then invokes `scripts/lock-hermes.py` with the reviewed source overrides and
-bounded download concurrency. It stages the complete Python/Cargo/Git lock,
-checks that the source release and Python version match, and atomically applies
-the generated `hermes-lock.scm` only after the lock succeeds.
-
-The pinned 2026.9.24 core lock regenerates byte-for-byte: 62 Python source
-archives and 746 Cargo crates. The no-substitutes build/check and offline
-CLI/runtime smokes pass. Hermes interfaces is now L3-dependent: its 102-Python
-source inventory reproduces exactly from the release metadata, its 764-Crate
-package build and build smoke pass, and installed ACP checks pass. Five other
-Hermes dependents remain at L2 and require their own gates. See C8 and the live
-backlog in `update-level-expansion-plan.md` for current evidence.
 
 ### C. Channel locks: marimo, seafile, seafile-server, strata
 
@@ -234,14 +199,6 @@ actual current autonomy levels. This file's original package order is
 historical.
 
 ## Expected level movement
-
-```text
-camofox L3 (done)
-pi L3 (done)
-vimium L2 candidate -> L3 after lock policy/build integration
-marimo/seafile/seafile-server/strata/hermes L2 -> L3 after individual gates
-helium L1 -> L2 after atomic component transaction
-```
 
 The original design projection counted 14 independent L3 packages and eight
 independent L2 candidates. That projection is superseded by the live inventory

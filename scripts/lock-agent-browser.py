@@ -35,7 +35,7 @@ def download(item):
     target = args.cache / filename
     # Reuse only exact source bytes from the dedicated, previously reviewed
     # caches. Their Cargo checksum is authoritative; no wheel/artifact reuse.
-    for cache in ('/tmp/under-sea-hermes-full-audio-lock', '/tmp/under-sea-hermes-lock/inputs',
+    for cache in ('/tmp/under-sea-agent-browser-lock/inputs',
                   '/tmp/under-sea-codex-lock/inputs'):
         candidate = Path(cache) / filename
         if not target.exists() and candidate.is_file():

@@ -9,12 +9,6 @@
     },
     {
       "module": "bun",
-      "package": "bun-for-hermes",
-      "level": "L0",
-      "reason": "Precompiled bootstrap exception; only the ELF interpreter is patched."
-    },
-    {
-      "module": "bun",
       "package": "bun-for-opencode",
       "level": "L0",
       "reason": "Precompiled bootstrap exception used by the Bun source builds."
@@ -26,16 +20,16 @@
       "reason": "Official precompiled release distribution."
     },
     {
-      "module": "hermes-electron",
-      "package": "hermes-electron-desktop",
-      "level": "L0",
-      "reason": "Electron shell with a nongnu precompiled exception."
-    },
-    {
       "module": "moldflow",
       "package": "moldflow-insight-thinclient",
       "level": "L0",
       "reason": "Proprietary precompiled distribution; requires the user's archive."
+    },
+    {
+      "module": "bun",
+      "package": "bun-bootstrap",
+      "level": "L0",
+      "reason": "Precompiled bootstrap exception; only the ELF interpreter is patched."
     }
   ]
 }

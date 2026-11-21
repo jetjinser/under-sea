@@ -28,7 +28,7 @@ def main():
     print(f'{len(crates)} registry sources; {len(git_sources)} Git repositories', flush=True)
     def crate(item):
         name, ver, sha = item; filename = f'{name}-{ver}.crate'
-        old = Path('/tmp/under-sea-hermes-lock/inputs') / filename
+        old = Path('/tmp/under-sea-codex-lock/inputs') / filename
         dest = args.cache / filename
         if old.exists() and hashlib.sha256(old.read_bytes()).hexdigest() == sha and not dest.exists(): shutil.copyfile(old,dest)
         url = f'https://static.crates.io/crates/{name}/{filename}'

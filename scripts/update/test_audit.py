@@ -14,7 +14,7 @@ class AuditTests(unittest.TestCase):
     def test_current_inventory_is_clean(self):
         result = audit.audit()
         self.assertEqual(result["errors"], [])
-        self.assertGreaterEqual(result["inventory"], 40)
+        self.assertEqual(result["inventory"], 36)
 
     def test_status_expressions_are_classified(self):
         result = audit.audit(check_docs=True)
@@ -22,15 +22,14 @@ class AuditTests(unittest.TestCase):
 
     def test_l2_and_l3_packages_require_declared_verification_gates(self):
         manifest = json.loads(audit.run.DEFAULT_MANIFEST.read_text())
-        manifest["packages"]["hermes-agent-integrations"].pop("tests")
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "manifest.json"
+            manifest["packages"]["codex"].pop("tests")
             path.write_text(json.dumps(manifest))
             result = audit.audit(path, check_docs=False)
-        self.assertIn(
-            "missing verification gates for hermes-agent-integrations at L3",
-            result["errors"],
-        )
+        self.assertEqual(result["errors"], [
+            "missing verification gates for codex at L3",
+        ])
 
 
 if __name__ == "__main__":

@@ -9,60 +9,11 @@
       "reason": "NaiveProxy needs a prebuilt libcronet.so, embedded in the hash-pinned sagernet/cronet-go Go module."
     },
     {
-      "name": "porcupine-for-hermes",
-      "module": "hermes-porcupine",
-      "recipe": "porcupine-for-hermes",
-      "kind": "closed",
-      "reason": "Picovoice Porcupine wake-word engine is closed source."
-    },
-    {
-      "name": "playwright-for-hermes",
-      "module": "hermes-browser-wheels",
-      "recipe": "playwright-for-hermes",
-      "kind": "wheel",
-      "reason": "PyPI publishes playwright only as wheels bundling a Node driver."
-    },
-    {
-      "name": "ua-parser-builtins-for-hermes",
-      "module": "hermes-browser-wheels",
-      "recipe": "ua-parser-builtins-for-hermes",
-      "kind": "wheel",
-      "reason": "PyPI publishes ua-parser-builtins only as wheels."
-    },
-    {
-      "name": "bun-for-hermes",
-      "module": "bun",
-      "recipe": "bun-for-hermes",
-      "kind": "bootstrap",
-      "reason": "Bun's self-hosting build requires a prebuilt bootstrap binary."
-    },
-    {
-      "name": "camoufox-browser-for-hermes",
-      "module": "hermes-camoufox",
-      "recipe": "camoufox-browser-for-hermes",
-      "kind": "prebuilt",
-      "reason": "Camoufox is distributed only as a prebuilt Firefox fork."
-    },
-    {
-      "name": "hermes-electron-desktop",
-      "module": "hermes-electron",
-      "recipe": "hermes-electron-desktop",
-      "kind": "channel-prebuilt",
-      "reason": "Electron is distributed prebuilt by the nonguix channel."
-    },
-    {
       "name": "strata-cuda (CUDA toolkit)",
       "module": "strata",
       "recipe": "strata-cuda",
       "kind": "channel-prebuilt",
       "reason": "The CUDA 13.0 toolkit this engine links is distributed prebuilt by the guix-hpc-non-free channel (via guix-science-nonfree) from NVIDIA's non-free .run installer; the Strata engine sources themselves are built from source."
-    },
-    {
-      "name": "impit-linux-x64-gnu-for-hermes",
-      "module": "camofox-node-providers",
-      "recipe": "impit-linux-x64-gnu-for-hermes",
-      "kind": "prebuilt",
-      "reason": "impit ships only a prebuilt Linux x64 gnu .node addon."
     },
     {
       "name": "moldflow-insight-thinclient",
@@ -112,6 +63,13 @@
       "recipe": "opencode-v2",
       "kind": "embedded-prebuilt",
       "reason": "The source build embeds precompiled native npm payloads that ship no source: @opentui/core-linux-x64, bun-pty, @opencode-ai/pty-linux-x64-gnu, @parcel/watcher-linux-x64-glibc, @lydell/node-pty-linux-x64, @yuuang/ffi-rs-linux-x64-gnu and tree-sitter grammars. All are hash-pinned origins in opencode-v2-lock.scm; the CLI/TUI/app code is built from source."
+    },
+    {
+      "name": "bun-bootstrap",
+      "module": "bun",
+      "recipe": "bun-bootstrap",
+      "kind": "bootstrap",
+      "reason": "Bun's self-hosting build requires a prebuilt bootstrap binary."
     }
   ]
 }

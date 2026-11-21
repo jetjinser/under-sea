@@ -20,27 +20,6 @@ their signed introductions in an isolated, per-job Guix config.
 | sing-box | `(@ (under-sea packages sing-box) sing-box)` | 1.14.2; NaiveProxy (precompiled `libcronet.so` via cronet-go) and Tailscale enabled; `sing-box check` passes. |
 | dae | `(@ (under-sea packages dae) dae)` | 2.1.1; source-built eBPF programs; GeoIP/geosite data source-generated (`dae-geodata`). |
 
-### Hermes Agent
-
-| Component | Expression | Notes |
-|---|---|---|
-| Core | `(@ (under-sea packages hermes) hermes-agent)` | **L3;** release v2026.9.24 (Python 0.21.5). Generated source lock covers 62 Python sdists and 746 Cargo crates; repeated lock generation is byte-identical. No-grafts, no-substitutes build/check and the package's offline functional smoke pass; installed `hermes --help`, `--version`, and `hermes-agent --help` also pass. |
-| Interfaces | `(@ (under-sea packages hermes) hermes-agent-interfaces)` | **L3-dependent.** 102 source-hash-pinned Python packages and 764 Cargo crates; build-phase offline smoke, installed ACP `--check`, and version smoke pass. |
-| Integrations | `(@ (under-sea packages hermes) hermes-agent-integrations)` | **L3-dependent.** Per-package updater regenerates this profile with the Hermes source pin. Refreshed and applied from v2026.9.24: 213 Python sdists and 1,093 Rust crates, all source hashes verified. Six stale out-of-profile entries were removed; no retained source identity/hash changed. Full Guix source build passed, including its installed offline functional check; `hermes --help` and targeted imports (`anydoc`, `jiter`, `nemo_relay`, `openai`, `watchfiles`, cryptography, Pillow and pillow-heif) pass. Closure covers model SDKs/auth, search/image, cloud terminal, messaging gateways, cloud voice, memory, monitoring, skills/plugins and SQLite WAL. |
-| Audio | `(@ (under-sea packages hermes-audio) hermes-agent-audio)` | **L3-dependent.** Per-package updater regenerated the profile with the Hermes source pin: 235 Python sdists and 1,308 Rust crates, all source hashes verified; retained Python source identities and hashes match the prior lock. The full Guix build and embedded Hermes functional check pass. Source-built ONNX Runtime now uses protobuf-lite, fixing joint `onnxruntime` + `sherpa_onnx` import (which previously aborted on duplicate `onnx/onnx-ml.proto` registration). CLI help, joint import, CPU provider availability, CTranslate2 / TFLite Runtime / Pilk / Porcupine / AV / sounddevice imports all pass. Porcupine remains a source-unavailable exception; hardware/device checks are separate. |
-| Dashboard | `(@ (under-sea packages agent-browser) agent-browser)` | Rust CLI with the source-built Next static export embedded. |
-| Desktop | `(@ (under-sea packages hermes-electron) hermes-electron-desktop)` | Electron shell (nongnu precompiled exception) over the source dashboard. |
-
-### Browser / computer-use backends
-
-| Backend | Expression | How it is wired |
-|---|---|---|
-| Local | `hermes-browser-runtime` | Wraps Hermes, exports `AGENT_BROWSER_EXECUTABLE_PATH` → source `ungoogled-chromium`, `agent-browser` on `PATH`. |
-| Playwright | `(@ (under-sea packages hermes-browser-backends) hermes-browser-backend-playwright)` | **L3-dependent.** Pinned-channel Playwright Core 1.50.0 + source-built Chromium; VM navigation/title smoke and installed CLI help pass. |
-| browser-use | `(@ (under-sea packages hermes-browser-use) hermes-browser-backend-browser-use)` | **L3-dependent.** Updated to PyPI `browser-use 0.13.14`; generated and checked in `uv.lock` plus source locks for 131 Python sdists and 850 Rust crates using channel-pinned uv 0.10.12. The Guix package build passed; the guest VM verified backend/config installation, CLI help, and a local Chromium CDP title smoke (3 system tests passed). |
-| Camoufox | `(@ (under-sea packages hermes-camoufox) hermes-browser-backend-camoufox)` | **L3-dependent.** Independent PyPI `camoufox 0.5.8` updater atomically applies `uv.lock` plus a source lock covering 37 Python sdists, 8 explicit Guix components and 0 Rust crates (51-package resolution; all source hashes verified). The controller/backend/browser package set builds. `make verify-camoufox` passes all three guest tests, including offline imports/CLI and launching the locally pinned Firefox `156.0.1-beta.36` through `camoufox.sync_api` to load a local page and save a screenshot. The backend wrapper now includes GCC `libstdc++` alongside GTK runtime libraries. The PyPI release pairs 0.5.8 with beta.33; the pinned beta.36 was directly exercised by the VM smoke. |
-| camofox | `(@ (under-sea packages camofox-browser) camofox-browser-for-hermes)` + `hermes-camofox-runtime` | L3 generated-node lock for 169 runtime source archives; 1.18.1 pin and lock reproduce from upstream source. Post-install `node --check` and `/health` smoke pass. Native dependencies use the reviewed source-built/prebuilt providers. |
-
 ### Codex, Pi and standalone tools
 
 > The former `codex` base package is now `codex-base`; `codex` resolves to the
@@ -57,7 +36,6 @@ their signed introductions in an isolated, per-job Guix config.
 | Codex code-mode host | `(@ (under-sea packages codex) codex-code-mode-host)` | L3 dependent on Codex; the rusty_v8 crate archives have exact hashes and Rust/Clang/LLVM/GN/Ninja inputs are channel-pinned. Local no-substitutes output is built; full Codex smoke exercises the packaged host with `--help`. |
 | Pi | `(@ (under-sea packages pi) pi)` | 1.0.4; npm source closure + source-built native/WASM (quickjs-wasi, photon, undici, esbuild, lightningcss, TUI N-API). |
 | Pi standalone | `(@ (under-sea packages pi) pi-standalone)` | L3 dependent on Pi's generated Node lock; pinned Bun 1.4.2 is declared as a manual prebuilt toolchain. Standalone `--version` smoke and Guix `--check` pass. |
-| bun | `(@ (under-sea packages bun) bun-for-hermes)` | Precompiled bootstrap exception; only the ELF interpreter is patched (no rpath, to avoid a segfault). |
 | kilocode | `(@ (under-sea packages kilocode) kilocode)` | 7.8.20; single-file `kilo` CLI, all dependencies pinned per-origin and installed offline. |
 | Ghidra | `(@ (under-sea packages ghidra) ghidra)` | 12.1.4; deployed from the official release distribution (precompiled exception). |
 | Strata | `(@ (under-sea packages strata) strata)` | L3; 0.1.44.1. `strata-lock.scm` pins llama.cpp commit/SHA-256 and GPU targets; ROCm 7.1.1/toolchain inputs are channel-pinned. Full no-substitutes `--check` rebuild passed; package build runs CLI/device help and enumeration smoke. Current host has no AMD GPU; `--list-devices` returns `(no GPU device)`. |
@@ -74,7 +52,6 @@ their signed introductions in an isolated, per-job Guix config.
 | loro | `(@ (under-sea packages loro) loro)` | 1.17.1; Python CRDT bindings built from the PyPI sdist with an offline crates.io closure; propagated by marimo for RTC. |
 | marimo | `(@ (under-sea packages marimo) marimo)` | L3; 0.25.2. Python runtime/build inputs are channel-pinned; `msgspec` 0.22.0 and `pymdown-extensions` 10.21.2 overrides carry source hashes. No-substitutes `--check`, CLI/tutorial smokes and Marimo service VM pass. `verify-standalone` passes 13/13. Core notebook server/CLI/editor/tutorials; optional SQL/MCP/LSP/AI stack remains in `marimo-with-extras`. |
 | Agent Cat | `(@ (under-sea packages agent-cat) agent-cat)` | Haskell framework (jwiegley) for modeling agentic workflows; MIT per cabal. Promoted to L2 at reviewed upstream main `e6d0cad4b9ff27d0e46aeaef522adafb7a7ee1a8` on 2026-10-31. The source-derived Guix archive hash is recorded in `agent-cat-pin.scm`; the compatible crypton/TLS/X.509 and network family is source-hashed in `planning/agent-cat-tls-sources.json`. Production Guix build passed, including its installed scripted build smoke; a second isolated installed `agentic-run run hello --scripted` smoke passed. The git-commit L2 updater, manifest gates, and source lock are checked in. L3 is deferred: maintaining a deterministic Hackage-family updater and compatibility gate is not justified until recurring update demand or clear user demand appears. See [package maturity review](planning/package-maturity-review.md). |
-| Hermes gateway service | `(@ (under-sea services hermes) hermes-service-type)` | Shepherd runs `hermes gateway start` as the unprivileged `hermes` account (state in `/var/lib/hermes`). VM test `%test-under-sea-hermes` passes 7/7 on 2026-11-01: lifecycle, ownership, process identity, Shepherd config, mock endpoint, offline tool-call turn, and log. The mock streams valid OpenAI-compatible SSE; the agent turn calls the terminal tool and creates its marker file. |
 
 ### Helium browser
 
@@ -121,8 +98,8 @@ run individually.
     `(under-sea packages …)` module (noise checkers excluded).
   - `verify-hygiene.sh`: whole-channel source hygiene — unused module
     imports and unreferenced private definitions.
-  - `verify-locks.sh`: loads all `*-lock.scm` (currently 58 files / 36235
-    origins) and requires every origin to be a fixed-output sha256.
+  - `verify-locks.sh`: loads every `*-lock.scm` and requires each origin to
+    be a fixed-output SHA-256.
   - `verify-exceptions.sh`: cross-checks `planning/precompiled-exceptions.json`
     — every source-unavailable package is listed, resolvable, and has a
     fixed-hash source.
@@ -131,9 +108,7 @@ run individually.
     `scripts/clear-exec-stack.py` is the general fix.
 - `scripts/verify-standalone.sh` — focused matrix for the standalone packages
   (13 checks, including SeaweedFS variants, marimo extras and pydantic-ai).
-- `scripts/verify-phase7.sh` — per-package smoke: CLI/version checks, Xvfb
-  browser/desktop checks, and the runtime import gate
-  (`verify-runtime-imports.sh`).
+- `scripts/verify-phase7.sh` — per-package CLI and functional smoke checks.
 - `scripts/verify-system.sh` — service/system layer (container smoke + VM
   marionette tests); missing prerequisites are SKIP, not failure.
 - `scripts/verify-credentials.sh` — environment-gated checks (credentials,
@@ -160,33 +135,16 @@ The tests layer the stack as package → service → system:
   the mounted filer (4/4).
 - `modules/under-sea/tests/marimo.scm`: service, token-auth and HTML-export
   tests; the export test runs `marimo export html` and checks the marker (6/6).
-- `modules/under-sea/tests/browser.scm`: Xvfb browser end-to-end.
 
 ### Upstream refresh coverage
 
-`make refresh` (or `scripts/refresh.sh`) runs the channel-provided
-`guix refresh` updaters over every package declaring an `upstream-github`
-property, plus the ms-ivy master-tip tracker.  Verified live
-against the GitHub API on 2026-10-21: the run caught eight stale pins
-(sing-box 1.14.3, ncnn 20261020, hermes 0.22.3, helium 0.20.1, bun 1.4.3,
-pi 1.3.0, kilocode 7.8.20, strata 0.2.2) and confirmed the rest current.
-Bumping a lock-closure component still requires a full re-lock; the
-updater only reports drift.  `planning/update-manifest.json` and
-`scripts/update/` now provide the programmatic detect/prepare/verify stages.
-The public orchestration (manifest, audit, report, detect, update, L2 pin
-prepare) is Guile Scheme; Python remains only behind the npm/Bun/Go/Cargo
-locker adapter boundary.  `make update` prepares and verifies in an isolated
-git worktree before copying pin/lock files, and `--determinism` runs the
-adapter twice to compare outputs.  `make update PACKAGE=...` is the single entry point;
-`make update-detect`, `make update-audit`, `make update-report`,
-`make update-verify` and `make update-vm` are the focused commands.  Forgejo
-workflows split network preparation from offline verification and protected
-signing; `update-publish` needs the repository-external GPG environment.
-
-Run them with the expression, e.g.:
-`guix time-machine -C channels.scm -- build -L "$PWD/modules" -e '(@ (under-sea tests networking) %test-under-sea-sing-box)'`
-(the daemon mounts `/dev/kvm` into the build sandbox; QEMU comes from the
-derivation).
+`make refresh` (or `scripts/refresh.sh`) runs the channel-provided `guix refresh`
+updaters over packages declaring an `upstream-github` property, plus the
+IVy master-tip tracker. `planning/update-manifest.json` and `scripts/update/`
+provide the detect, prepare, verify, and report stages. `make update` prepares
+and verifies in an isolated Git worktree before applying generated pins and
+locks; `DETERMINISM=1` runs the adapter twice and compares outputs. Forgejo
+workflows split network preparation from offline verification and signing.
 
 ## Precompiled / source-unavailable exceptions
 
@@ -199,14 +157,8 @@ The manifest is `planning/precompiled-exceptions.json`, checked by
 | Package | Version | Kind | Reason |
 |---|---|---|---|
 | sing-box (libcronet.so) | with sing-box 1.14.2 | embedded-prebuilt | NaiveProxy requires the upstream precompiled `libcronet.so` (runpath patched). |
-| porcupine-for-hermes | pvporcupine 4.0.3 | closed | Closed wake-word engine, no source. |
-| playwright-for-hermes | 1.62.0 | wheel | PyPI ships only wheels (bundled Node driver; ELF interpreter patched). |
-| ua-parser-builtins-for-hermes | 202610 | wheel | PyPI ships only wheels. |
-| bun-for-hermes | 1.4.2 | bootstrap | Self-hosting build needs a prebuilt bootstrap; only the interpreter is patched. |
-| camoufox-browser-for-hermes | 156.0.1-beta.36 | prebuilt | Prebuilt Firefox fork (interpreter patched; GTK3/ALSA wrapper). |
-| hermes-electron-desktop | 27.3.11 | channel-prebuilt | Electron is distributed prebuilt by nonguix (non-free license). |
+| bun-bootstrap | 1.4.2 | bootstrap | Bun's self-hosting build requires a prebuilt bootstrap binary. |
 | strata-cuda (CUDA toolkit) | with strata-cuda 0.1.44.1 | channel-prebuilt | CUDA 13.0 toolkit installed from NVIDIA's non-free `.run` installer by guix-science-nonfree. |
-| impit-linux-x64-gnu-for-hermes | with camofox | prebuilt | camofox dependency; only a prebuilt `.node` is published. |
 | moldflow-insight-thinclient | 2027.0.2 | prebuilt | Proprietary installer (Autodesk EULA); user-supplied archive. |
 | adsk-licensing | 16.2.0.15195 | prebuilt | Proprietary RPM (Autodesk EULA); user-supplied archive. |
 | kilocode (native npm payloads) | with kilocode 7.8.20 | embedded-prebuilt | `@opentui`, `@parcel/watcher`, `@lydell/node-pty`, `@ff-labs/fff-bin`, `tree-sitter-bash/powershell` ship no source (hash-pinned origins). |
@@ -223,57 +175,26 @@ corresponding `*-lock.scm`.
   churn, and whether the declared build and smoke gates can validate the
   result. A deliberate older pin is acceptable when its reason and review
   status are clear. See the [repository charter](planning/repository-charter.md).
-- **Build-script embedding**: `hermes.scm` embeds its build scripts inline as
-  `plain-file`; the new `(under-sea gexp)` helper (`under-sea-script`) reads
-  `scripts/<name>` at macro-expansion time and is robust to relative `-L`
-  (the hermes-agent-audio closure is migrated and verified).  The remaining
-  ~40 modules still reference `scripts/` via relative `local-file`, which
-  requires an **absolute** `-L` (the Makefile's `$(CURDIR)/modules`); a
-  relative `-L modules` breaks them with `canonicalize-path` errors.  See
-  `planning/hermes-service-tests.md` for the repo-wide follow-up.
-- `make-hermes-package` (`modules/under-sea/packages/hermes.scm`) appends conditional
-  inputs from the source inventory via `%hermes-native-input-rules` /
-  `%hermes-runtime-input-rules` (`python-uv-build`, `python-meson`, `zstd`,
-  `libxml2`/`libxslt`, …) and disables `validate-runpath?` when a component
-  ships its own loader. `#:smoke?` / `#:smoke-script?` run `hermes --help` at
-  build time (the full runtime also runs `scripts/check-hermes.py`).
-- `scripts/build-hermes.py` drives Cargo only for maturin/setuptools-rust
-  backends (skipping setuptools packages that carry a stray `Cargo.lock`).
-  `scripts/lock-hermes-browser.py --cargo-lock-overrides` injects missing crate
-  locks (e.g. `planning/tiktoken-Cargo.lock`).
-- `scripts/clear-exec-stack.py` clears the executable `PT_GNU_STACK` flag
-  (e.g. onnxruntime).
-- `planning/` holds pinned build inputs and provenance records. Files referenced
-  by a scheme `local-file` or in use by a locker are build inputs and must not
-  be deleted (`precompiled-exceptions.json`, `*-Cargo.lock`/`*.toml`,
-  `hermes-*-source*.json`, `*-node-inventory/archives.json`, …); the remaining
-  one-off inventories are provenance. Lockers/prepare scripts also take these
-  files as CLI arguments (`--inventory`, `--source-overrides`,
-  `--cargo-lock-overrides`, `--providers`, `--peer-bindings`, `--archives`), so
-  a file may be referenced only there.
+- **Build scripts**: `under-sea-script` embeds checked-in scripts at
+  macro-expansion time. Most package recipes use absolute paths through the
+  Makefile; direct builds should use an absolute `-L` path.
+- **Planning inputs**: files referenced by a Scheme `local-file` or by a locker
+  are build inputs and must remain alongside their consumers. Other inventory
+  and audit files are provenance records.
 
 ## Known limitations
 
-- **IVy C++ backend**: the `ivyc` protocol compiler and the compiled-C++
-  verification workflow require the `picotls`, `aiger`, `abc` and `z3`
-  submodules (built by upstream's `build_submodules.py`) plus a C++ toolchain
-  on `PATH`.  Only the Z3-backed toolchain (`ivy`, `ivy_check`, the
-  interactive prover) is packaged.
-- **External prerequisites** (credentials/network/devices): real sing-box
-  egress, Codex login/execution, the Porcupine wake word
-  (`PORCUPINE_ACCESS_KEY`), end-to-end Hermes LLM use, and cloud browser
-  providers (API keys). Gated in `scripts/verify-credentials.sh`.
-- **Hermes gateway service test**: the VM system test passes all seven
-  assertions, including the offline mock-model tool-call path. ACP/dashboard
-  deployment modes and live provider credentials are outside this test's
-  coverage. See [the gateway test record](planning/hermes-service-tests.md).
-- **Container smoke**: the unprivileged `guix system container` smoke needs root
-  or an `/etc/subuid` range matching Guix's (0..65536); on this host it is SKIP
-  with a reason, and the PASS path works on a host that meets the requirement.
-- **Not packaged (optional)**: lightpanda — `--engine lightpanda` is supported,
-  but upstream ships only a prebuilt binary and it could not be downloaded from
-  GitHub Releases here. Camoufox UBO is excluded by default (pass
-  `exclude_addons` to change).
+- **IVy C++ backend**: `ivyc` and compiled-C++ workflows require upstream
+  submodules (`picotls`, `aiger`, `abc`, and `z3`) plus a C++ toolchain. The
+  packaged Z3-backed workflows are `ivy`, `ivy_check`, and the interactive
+  prover.
+- **External prerequisites**: real sing-box egress, Codex credentials, and
+  Autodesk licensing depend on host configuration. The credential script
+  reports available checks without failing when prerequisites are absent.
+- **Container smoke**: unprivileged `guix system container` needs root or a
+  `newuidmap`-aware launcher; unsupported hosts report SKIP.
+- **Not packaged**: Lightpanda has no usable source distribution for this
+  channel; upstream currently distributes a prebuilt binary.
 
 ## Follow-ups
 

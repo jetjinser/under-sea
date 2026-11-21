@@ -14,8 +14,7 @@
   #:use-module (gnu packages tls)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages commencement)
-  #:use-module (under-sea packages agent-browser-lock)
-  #:use-module (under-sea packages hermes-agent-browser-dashboard))
+  #:use-module (under-sea packages agent-browser-lock))
 
 (define-public agent-browser
   (package
@@ -25,7 +24,7 @@
     (build-system gnu-build-system)
     (native-inputs (list rust (list rust "cargo") python-minimal pkg-config
                          cmake-minimal perl gcc-toolchain))
-    (inputs (list zlib openssl agent-browser-dashboard))
+    (inputs (list zlib openssl))
     (arguments
      (list
       #:modules '((guix build gnu-build-system) (guix build utils)
@@ -52,15 +51,6 @@
               (setenv "OPENSSL_NO_VENDOR" "1")
               (invoke "python3"
                       #$(under-sea-script "build-agent-browser.py"))))
-          (add-before 'build 'embed-dashboard
-            (lambda _
-              ;; The CLI embeds ../packages/dashboard/out via rust-embed; install
-              ;; the source-built dashboard export so the upstream placeholder
-              ;; index.html is not baked in.
-              (copy-recursively
-               #$(file-append agent-browser-dashboard
-                              "/share/agent-browser-dashboard")
-               "packages/dashboard/out")))
           (replace 'build
             (lambda _
               (invoke "cargo" "build" "--release" "--offline" "--locked"
@@ -76,8 +66,6 @@
     (home-page "https://github.com/vercel-labs/agent-browser")
     (synopsis "Fast browser automation CLI for AI agents")
     (description "This package builds the agent-browser Rust CLI from source
-with an offline, hash-pinned crate vendor, embedding the source-built dashboard
-static export in place of the upstream placeholder.  Runtime browsers, drivers
-and model credentials are configured separately.  Functional validation is
-deferred.")
+with an offline, hash-pinned crate vendor.  Runtime browsers, drivers and
+model credentials are configured separately.")
     (license license:asl2.0)))

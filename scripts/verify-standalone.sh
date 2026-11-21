@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Focused smoke matrix for the standalone packages added by the
-# standalone-packages plan.  It avoids the long Hermes/agent-browser matrices
+# standalone-packages plan.  It keeps heavyweight integration matrices out of the focused standalone gate
 # and the stuck substitute queries in the full phase-7 run.
 set -u
 

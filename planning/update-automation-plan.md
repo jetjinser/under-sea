@@ -43,60 +43,6 @@ support semantics and review boundaries.
 `planning/update-manifest.json` is the machine-readable inventory.  It should
 describe *how* to update a package, not repeat the package recipe.
 
-```json
-{
-  "kilocode": {
-    "module": "kilocode",
-    "package": "kilocode",
-    "repo": "kilo-org/kilocode",
-    "tag_regex": "^v[0-9]",
-    "pin": "modules/under-sea/packages/kilocode-pin.scm",
-    "adapter": "bun",
-    "bun": "bun-for-hermes",
-    "lock": {
-      "script": "scripts/lock-kilocode.py",
-      "output": "modules/under-sea/packages/kilocode-lock.scm"
-    },
-    "tests": ["make kilocode", "make verify-phase7"],
-    "autonomy": "L3"
-  },
-  "opencode-v1": {
-    "module": "opencode-v1",
-    "package": "opencode-v1",
-    "repo": "anomalyco/opencode",
-    "tag_regex": "^v1\\.",
-    "pin": "modules/under-sea/packages/opencode-v1-pin.scm",
-    "adapter": "bun",
-    "bun": "bun-for-opencode",
-    "lock": {
-      "script": "scripts/lock-opencode.py",
-      "module": "(under-sea packages opencode-v1-lock)",
-      "prefix": "opencode-v1",
-      "output": "modules/under-sea/packages/opencode-v1-lock.scm"
-    },
-    "tests": ["make opencode-v1", "make verify-phase7"],
-    "autonomy": "L3"
-  },
-  "opencode-v2": {
-    "module": "opencode-v2",
-    "package": "opencode-v2",
-    "repo": "anomalyco/opencode",
-    "tag_regex": "^v2\\.",
-    "pin": "modules/under-sea/packages/opencode-v2-pin.scm",
-    "adapter": "bun",
-    "bun": "bun-for-opencode",
-    "lock": {
-      "script": "scripts/lock-opencode.py",
-      "module": "(under-sea packages opencode-v2-lock)",
-      "prefix": "opencode-v2",
-      "output": "modules/under-sea/packages/opencode-v2-lock.scm"
-    },
-    "tests": ["make opencode-v2", "make verify-phase7"],
-    "autonomy": "L3"
-  }
-}
-```
-
 The manifest is also the source for the CI matrix and the update report.
 
 ### 2. Pin modules

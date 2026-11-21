@@ -22,7 +22,7 @@ def main():
         with tarfile.open(archive, "w:gz") as tar:
             tar.add(args.source_dir, arcname=f"pi-{args.version}")
     subprocess.run([
-        sys.executable, str(ROOT / "scripts" / "lock-hermes-node.py"),
+        sys.executable, str(ROOT / "scripts" / "lock-node-sources.py"),
         str(archive), str(args.source_dir),
         "--cache", str(args.tarballs),
         "--inventory", str(ROOT / "planning" / "pi-node-inventory.json"),

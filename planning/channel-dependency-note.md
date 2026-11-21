@@ -19,10 +19,6 @@ can keep distinct inputs.
 
 The two dependencies are used by package definitions:
 
-- `hermes-electron.scm` imports `(nongnu packages electron)`.
-- `strata.scm` imports `(guix-science-nonfree packages cuda)` for the CUDA
-  variant.
-
 ## Suggested maintenance
 
 Treat `.guix-channel` as the declaration of required channel dependencies, and

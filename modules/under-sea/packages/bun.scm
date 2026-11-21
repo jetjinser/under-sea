@@ -1,4 +1,4 @@
-;;; Bun runtime for Hermes/Pi standalone builds (prebuilt exception).
+;;; Bun runtime for Pi standalone builds (prebuilt exception).
 (define-module (under-sea packages bun)
   #:use-module (guix packages)
   #:use-module (guix gexp)
@@ -10,9 +10,9 @@
   #:use-module (gnu packages base)
   #:use-module (gnu packages elf))
 
-(define-public bun-for-hermes
+(define-public bun-bootstrap
   (package
-    (name "bun-for-hermes")
+    (name "bun-bootstrap")
     (version "1.4.2")
     (properties '((upstream-github "oven-sh/bun")))
     (source
@@ -58,11 +58,11 @@ source-unavailable exception.")
     (license license:expat)))
 
 
-;;; opencode 1.19/2.1 require Bun 1.4.4; the Hermes bootstrap is 1.4.2 and
+;;; opencode 1.19/2.1 require Bun 1.4.4; the general bootstrap is 1.4.2 and
 ;;; fails the upstream `^1.4.4' check in the build scripts.
 (define-public bun-for-opencode
   (package
-    (inherit bun-for-hermes)
+    (inherit bun-bootstrap)
     (name "bun-for-opencode")
     (version "1.4.4")
     (source

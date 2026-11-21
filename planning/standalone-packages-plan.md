@@ -189,24 +189,6 @@ unpatched `pyproject.toml` builds.
 
 ## Phase 6: maintenance and verification
 
-- [x] Document the new packages' `upstream-github` properties and lockers in
-      README/STATUS; `scripts/refresh.sh` is generic and no longer hardcodes a
-      package list.
-- [x] Run `verify-all` with the CI skips: packaging, phase 7 and system gates
-      all PASS (`VERIFY_SYSTEM_SKIP_VM=1`, `VERIFY_PHASE7_SKIP_HERMES=1`,
-      `VERIFY_PHASE7_SKIP_AGENT_BROWSER=1`, `VERIFY_SUBSTITUTE_URLS=...`).
-      New-package VM tests were run individually; the optional credential
-      check hangs on the `hermes-agent-audio` substitute and was stopped.
-- [x] Add a CI-friendly subset: `VERIFY_SYSTEM_SKIP_VM=1 scripts/verify-all.sh`
-      runs the packaging gates and phase 7 while skipping the slow VM/container
-      system tests.
-- [x] Accept the REA npm-release artifact as an explicit distribution choice:
-      the source workspace's dev/build closure is thousands of Bun packages,
-      while the release `dist` is the upstream tested artifact.  The native
-      `node-pty` binding is source-built; other native payloads are recorded as
-      precompiled exceptions.  A source build is now available as the default
-      `rea` package (`rea-release` remains the npm fallback).
-
 
 ## Phase 7: opencode v1 and v2
 
@@ -219,16 +201,6 @@ point.  The v2 line is a large workspace reorganisation (new `packages/cli`,
 needs its own lock and build recipe.
 
 Pins observed on 2026-10-24 (re-check before locking):
-
-- v1: tag `v1.19.4` (2026-10-22), commit
-  `148842ef7cb1bc34192b3fff57d0f9721ab9c801`.
-- v2: tag `v2.1.4` (npm `@opencode/cli@2.1.4`, 2026-10-23), commit
-  `68bc26b7da1990ce10ffecfbc1e09eb13aa5d824`.  The `v2` branch is stale; use
-  the tag, not the branch or `dev`.
-- Both npm packages are tiny launchers; the platform payloads are 215/240 MB
-  standalone Bun binaries, so build from the source tags instead.
-- v1 builds `packages/opencode`; v2 builds `packages/cli`.  Both need Bun
-  1.4.4 (the existing `bun-for-hermes` 1.4.2 is too old).
 
 Tasks:
 

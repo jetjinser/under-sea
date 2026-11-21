@@ -32,18 +32,6 @@ report() { printf '%-6s %-34s %s\n' "$1" "$2" "$3"; }
 
 echo "=== credential / network gated checks ==="
 
-# Porcupine wakeword (needs an access key)
-AUD="$(resolve '(@ (under-sea packages hermes-audio) hermes-agent-audio)')"
-if [ -n "${PORCUPINE_ACCESS_KEY:-}" ]; then
-  if "$AUD/bin/hermes-python" -c "import pvporcupine; pvporcupine.create(access_key='$PORCUPINE_ACCESS_KEY', keywords=['computer'])" >/dev/null 2>&1; then
-    report RUN porcupine-wakeword "created engine"
-  else
-    report FAIL porcupine-wakeword "engine creation failed"
-  fi
-else
-  report SKIP porcupine-wakeword "set PORCUPINE_ACCESS_KEY"
-fi
-
 # sing-box real connectivity (needs a server + config)
 if [ -n "${SING_BOX_CONFIG:-}" ]; then
   SB="$(resolve '(@ (under-sea packages sing-box) sing-box)')"
@@ -75,24 +63,6 @@ if [ -n "${OPENAI_API_KEY:-}" ] || [ -d "$HOME/.codex" ]; then
 else
   report SKIP codex-auth "set OPENAI_API_KEY or run codex login"
 fi
-
-# Hermes LLM e2e (needs a model API key)
-INT="$(resolve '(@ (under-sea packages hermes) hermes-agent-integrations)')"
-if [ -n "${ANTHROPIC_API_KEY:-}${OPENAI_API_KEY:-}${HERMES_API_KEY:-}" ]; then
-  report RUN hermes-llm "keys present; run: $INT/bin/hermes -z 'ping'"
-else
-  report SKIP hermes-llm "set a model API key"
-fi
-
-# Cloud browser providers (need API keys)
-for pair in "BROWSERBASE_API_KEY:browserbase" "BROWSER_USE_API_KEY:browser_use" "FIRECRAWL_API_KEY:firecrawl"; do
-  var="${pair%%:*}"; name="${pair##*:}"
-  if [ -n "${!var:-}" ]; then
-    report RUN "cloud-browser-$name" "key present"
-  else
-    report SKIP "cloud-browser-$name" "set $var"
-  fi
-done
 
 # Autodesk Moldflow Insight (proprietary thin-client; needs a license)
 if [ -n "${MOLDFLOW_ARCHIVE:-}" ] \

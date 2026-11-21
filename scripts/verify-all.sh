@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Single entry point for the under-sea verification gates.
 #
-# Runs the packaging-quality checks, the Phase 7 functional matrix (which
-# includes the assembled-runtime import smoke) and the system-level checks,
+# Runs packaging-quality checks, the Phase 7 functional matrix, and the
+# system-level checks,
 # then the credential/network-gated report.  Prints one summary line per gate
 # and exits non-zero if any gate fails.  SKIP entries are environment-gated,
 # not failures.
@@ -35,8 +35,6 @@ gate() { # name script
 gate packaging scripts/verify-packaging.sh
 gate phase7    scripts/verify-phase7.sh
 gate helium    scripts/verify-helium.sh
-gate browser-use scripts/verify-hermes-browser-use.sh
-gate camoufox  scripts/verify-hermes-camoufox.sh
 gate system    scripts/verify-system.sh
 
 # Credential/network-gated report (SKIP entries are not failures).

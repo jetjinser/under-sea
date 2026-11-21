@@ -51,7 +51,7 @@
           %local-checkers))
 
 ;; Only report warnings pointing at our own sources; aliases of stock packages
-;; (e.g. (define-public foo-for-hermes python-foo)) keep the stock location.
+;; (e.g. (define-public foo-local python-foo)) keep the stock location.
 (define (ours? location)
   (let ((file (and location (location-file location))))
     (and file (string-prefix? "under-sea/" file))))

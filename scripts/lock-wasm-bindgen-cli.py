@@ -13,7 +13,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('archive',type=Path)
 parser.add_argument('source',type=Path)
 args=parser.parse_args()
-inventory=json.loads(Path('planning/hermes-wasm-bindgen-cli-source.json').read_text())
+inventory=json.loads(Path('planning/wasm-bindgen-cli-source-inventory.json').read_text())
 if hashlib.sha256(args.archive.read_bytes()).hexdigest()!=inventory['sha256']:
     raise ValueError('Source archive differs from reviewed identity')
 with tarfile.open(args.archive) as tar:

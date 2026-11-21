@@ -19,7 +19,7 @@ settings.
 Delivery status, verification results, the exception manifest and known
 limitations live in [STATUS.md](STATUS.md); the machine-readable exception list
 is `planning/precompiled-exceptions.json`.
-The dated scope review of all 45 update-manifest entries and L0 exceptions is
+The dated scope review of all 36 update-manifest entries and L0 exceptions is
 in [package-maturity-review.md](planning/package-maturity-review.md).
 
 ## Repository layout
@@ -29,7 +29,7 @@ in [package-maturity-review.md](planning/package-maturity-review.md).
 | `modules/under-sea/packages/` | Package definitions, one module per component. |
 | `modules/under-sea/services/` | Shepherd service types (sing-box, dae, Moldflow SCM, Autodesk Licensing Service). |
 | `modules/under-sea/system/` | Minimal `operating-system` declarations used by the system tests. |
-| `modules/under-sea/tests/` | VM (marionette) system tests and the Xvfb browser end-to-end test. |
+| `modules/under-sea/tests/` | VM (marionette) system tests. |
 | `scripts/` | Source lockers, assemblers and the verification scripts. |
 | `planning/` | Pinned build inputs and provenance records referenced by lockers/recipes (`precompiled-exceptions.json`, `*-Cargo.lock`, source inventories). See STATUS.md for which files are build inputs. |
 | `Makefile`, `manifest.scm` | Convenience targets, and the development environment (`guix shell -m manifest.scm`). |
@@ -94,7 +94,7 @@ All Guix commands use the pinned channels. Heavy builds use
 ```sh
 # Any component, addressed by expression:
 guix time-machine -C channels.scm -- build -L "$PWD/modules" \
-  -e '(@ (under-sea packages hermes) hermes-agent-integrations)' \
+  -e '(@ (under-sea packages strata) strata)' \
   --cores=1 --max-silent-time=7200 --keep-failed
 ```
 
@@ -105,7 +105,7 @@ environment (tooling only):
 ```sh
 make env                                      # guix shell -m manifest.scm
 make strata                                   # per-component shortcut
-make build EXPR='(@ (under-sea packages hermes) hermes-agent-integrations)'
+make build EXPR='(@ (under-sea packages strata) strata)'
 make copy  HOST=user@host:2222 EXPR='(@ (under-sea packages strata) strata)'
 make verify-all
 make verify-standalone                      # focused standalone matrix
@@ -146,9 +146,9 @@ also be run on its own:
 ```sh
 scripts/verify-standalone.sh   # focused standalone-package matrix (13 checks)
 scripts/verify-packaging.sh    # lint, lock integrity, exceptions, ELF hygiene
-scripts/verify-phase7.sh       # per-package smoke (Xvfb browser/desktop, runtime imports)
+scripts/verify-phase7.sh       # per-package CLI and functional smoke checks
 # CI subset: packaging + phase7 + system gates, skipping slow/stuck matrices
-VERIFY_SYSTEM_SKIP_VM=1 VERIFY_PHASE7_SKIP_HERMES=1 \
+VERIFY_SYSTEM_SKIP_VM=1 \
 VERIFY_PHASE7_SKIP_AGENT_BROWSER=1 \
 VERIFY_SUBSTITUTE_URLS='https://ci.guix.gnu.org https://bordeaux.guix.gnu.org' \
 scripts/verify-all.sh
@@ -241,75 +241,11 @@ guix time-machine -C channels.scm -- build -L "$PWD/modules" \
 The DB-IP attribution and license are kept in the package's documentation
 directory; updating the data requires re-locking sources and rebuilding.
 
-## Hermes Agent
+## Browser automation CLI
 
-### Core runtime
-
-`(@ (under-sea packages hermes) hermes-agent)` builds release **v2026.9.24**
-(Python project **0.21.5**) from source: the Python CLI, its locked core
-dependencies, and Rust extensions built in the Guix sandbox from hash-pinned
-registry crates (no downloaded binary wheels). It bundles the skills, plugins,
-translations and a source-built Chinese FTS5 extension. `hermes update` refuses
-in-place store changes and automatic pip installation is disabled; update the
-recipe instead.
-
-```sh
-guix time-machine -C channels.scm -- build -L "$PWD/modules" -e '(@ (under-sea packages hermes) hermes-agent)'
-guix time-machine -C channels.scm -- shell -L "$PWD/modules" -e '(@ (under-sea packages hermes) hermes-agent)' -- hermes --cli
-```
-
-The pinned Python links SQLite 3.39.3; Hermes detects its WAL issue and falls
-back to DELETE journal mode. `hermes-agent-interfaces` adds the ACP/MCP and
-dashboard Python dependencies; `hermes-agent-integrations` is the full
-integration runtime (model SDKs/auth, search/image, cloud terminal, messaging,
-voice, memory, monitoring, skills/plugins). Configuration, credentials and
-state stay in the user's Hermes home.
-
-### Audio
-
-`(@ (under-sea packages hermes-audio) hermes-agent-audio)` combines the locked
-protocol/cloud/audio Python sources with source-built CTranslate2, ONNX Runtime,
-TFLite, Sherpa, FlatBuffers and Pilk, plus PortAudio and the bundled wake-word
-models. It builds successfully and the `pvporcupine` import smoke passes; full
-audio testing needs devices and wake-word credentials
-(`scripts/verify-credentials.sh`). Porcupine ships a native engine with no
-source, so it is not copied and is recorded as a source-unavailable component.
-
-`(@ (under-sea packages hermes-audio-interfaces) hermes-agent-audio-interfaces)`
-wires the source TUI and dashboard to the same private audio runtime and puts
-the common Linux skill tools on the subprocess `PATH`. The optional
-`hermes-linux-skill-tools` set references 16 pinned CLIs (image/audio/video,
-Git, Node/npm, PDF/office conversion, network diagnostics, audio sessions, and
-the Docker/uv clients); Docker and PulseAudio still need separate service,
-permission or device setup.
-
-### Browser / computer-use backends
-
-Hermes selects a backend as follows: the local default uses `agent-browser`
-with `AGENT_BROWSER_EXECUTABLE_PATH` (source `ungoogled-chromium`);
-`CAMOFOX_URL` activates camofox mode; `BROWSER_CDP_URL` overrides everything;
-cloud providers go through `plugins/browser/{browserbase,browser_use,firecrawl}`.
-See the header of `modules/under-sea/packages/hermes-browser-backends.scm`.
-
-| Backend | Package |
-|---|---|
-| Local | `hermes-browser-runtime` |
-| Playwright | `(@ (under-sea packages hermes-browser-backends) hermes-browser-backend-playwright)` |
-| browser-use | `(@ (under-sea packages hermes-browser-use) hermes-browser-backend-browser-use)` |
-| Camoufox | `(@ (under-sea packages hermes-camoufox) hermes-browser-backend-camoufox)` |
-| camofox | `(@ (under-sea packages camofox-browser) camofox-browser-for-hermes)` + `hermes-camofox-runtime` |
-
-Camoufox's precompiled Firefox gets its ELF interpreter patched to the store
-loader, its wrapper injects the GTK3 closure and `alsa-lib` `LD_LIBRARY_PATH`,
-and the fpgen model is pointed at a writable directory via
-`CAMOUFOX_FPGEN_DATA`.
-
-### Dashboard and desktop
-
-`(@ (under-sea packages agent-browser) agent-browser)` is a Rust CLI with the
-source-built Next static export (`_next/**`) embedded.
-`(@ (under-sea packages hermes-electron) hermes-electron-desktop)` is an
-Electron shell (the nongnu precompiled exception) over the source dashboard.
+`(@ (under-sea packages agent-browser) agent-browser)` builds the upstream Rust
+CLI offline from a hash-pinned crate vendor. Browser binaries and credentials
+are configured separately.
 
 ## Codex
 
@@ -352,7 +288,7 @@ esbuild, lightningcss, the TUI N-API addon).
 `(@ (under-sea packages pi) pi-standalone)` is the single-file bun
 `build --compile` binary (about 94 MiB) with its theme/assets/export-html/wasm/
 native files.
-`(@ (under-sea packages bun) bun-for-hermes)` is the precompiled bun bootstrap
+`(@ (under-sea packages bun) bun-bootstrap)` is the precompiled Bun bootstrap
 exception (only the ELF interpreter is patched; rpath is left alone to avoid a
 segfault).
 
@@ -390,7 +326,7 @@ materialised from fixed-output origins (`rea-source-lock.scm`, generated by
 `scripts/lock-rea.py --source-dir ...`); the build runs the TypeScript/artifact scripts
 directly (bypassing turbo), installs only the runtime npm closure
 (`rea-lock.scm`) and never uses the network.  The native `node-pty` binding is
-built from source (`node-pty-for-hermes`) rather than using npm's prebuilt
+built from source (`node-pty`) rather than using npm's prebuilt
 platform package.  `ps` from procps is exposed on `PATH` for the Linux
 process-ownership checks.  `rea-release` keeps the upstream npm artifact as a
 fallback.  Optional Frida is omitted; `rea doctor` recognizes Guix, and
@@ -766,7 +702,6 @@ latest stable release, falling back to the newest tag.  From a checkout,
 passing the checkout itself as a file:// channel:
 
     make refresh
-    guix refresh -t under-sea-github hermes-agent   # after guix pull
 
 ## codex-session-patcher
 
@@ -875,10 +810,6 @@ guix time-machine -C channels.scm -- shell go@1.25.12 python-minimal -- \
 guix time-machine -C channels.scm -- shell go@1.26.8 python-minimal -- \
   python3 scripts/lock-dae.py 2.1.1 /tmp/dae-2.1.1.tar.gz /tmp/dae-2.1.1 \
   56937c66784879fe5e2ff89db5bc05aa061d594c /tmp/dae-bpf-headers-56937c6.tar.gz
-
-# Hermes Agent
-guix time-machine -C channels.scm -- shell python-minimal curl -- \
-  python3 scripts/lock-hermes.py /tmp/hermes-agent-2026.9.24.tar.gz /tmp/hermes-agent-2026.9.24
 
 # Codex
 guix time-machine -C channels.scm -- shell python-minimal -- \

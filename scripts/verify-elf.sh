@@ -16,11 +16,11 @@ if [ -z "$READELF" ]; then
 fi
 
 EXPRS=(
-  '(@ (under-sea packages hermes-onnx) onnxruntime-for-hermes)'
-  '(@ (under-sea packages hermes-audio) hermes-agent-audio)'
-  '(@ (under-sea packages hermes-browser-use) hermes-agent-browser-use)'
-  '(@ (under-sea packages hermes-camoufox) hermes-agent-camoufox)'
-  '(@ (under-sea packages hermes) hermes-agent-integrations)'
+  '(@ (under-sea packages codex) codex)'
+  '(@ (under-sea packages pi) pi)'
+  '(@ (under-sea packages rea) rea)'
+  '(@ (under-sea packages agent-browser) agent-browser)'
+  '(@ (under-sea packages kilocode) kilocode)'
 )
 
 fail=0

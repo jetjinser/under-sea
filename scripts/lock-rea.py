@@ -14,7 +14,7 @@ runs the underlying artifact scripts directly.
 The build then extracts those origins directly into node_modules, so it never
 runs npm and never touches the network.  The Linux node-pty platform binary is
 not installed from npm: rea.scm replaces it with the source-built binding from
-node-pty-for-hermes.
+node-pty.
 
 Usage:
   scripts/lock-rea.py --version 6.7.0 \

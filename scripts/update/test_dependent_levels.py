@@ -46,7 +46,7 @@ class DependentLevelTests(unittest.TestCase):
         self.assertEqual(pkg["lock"]["parent"], "pi")
         self.assertEqual(pkg["lock"]["inherits"],
                          "modules/under-sea/packages/pi-node-lock.scm")
-        self.assertIn("bun-for-hermes@1.4.2",
+        self.assertIn("bun-bootstrap@1.4.2",
                       pkg["lock"]["additional_inputs"][0])
 
 

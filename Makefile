@@ -5,7 +5,7 @@
 #
 #   make                                        list targets
 #   make verify-all                             run every verification gate
-#   make build  EXPR='(@ (under-sea packages hermes) hermes-agent)'
+#   make build  EXPR='(@ (under-sea packages strata) strata)'
 #   make shell  EXPR='(@ (under-sea packages strata) strata)'
 #   make copy   HOST=user@host:2222 EXPR='(@ (under-sea packages strata) strata)'
 #   make clean                                  drop stale /tmp/guix-build-* trees
@@ -38,8 +38,8 @@ help: ## list targets
 	@echo "Variables: PACKAGE, VERSION, CANDIDATE, OUTPUT, EXPR, HOST, MANIFEST, CORES, MAX_SILENT, CHANNELS, UPDATE_WORKDIR, APPLY=1, VERIFY=1 (prepare only), SKIP_VERIFY=1 (one-command update), COMMIT=1, VM=1, ALL=1, DETERMINISM=1"
 
 # ---------------------------------------------------------------- verification
-.PHONY: verify-all verify verify-ci verify-ci-update verify-ci-standalone verify-ci-packaging verify-ci-phase7 verify-ci-system verify-standalone verify-packaging verify-phase7 verify-system verify-browser verify-credentials
-.PHONY: verify-overleaf verify-camoufox verify-browser-use verify-helium
+.PHONY: verify-all verify verify-ci verify-ci-update verify-ci-standalone verify-ci-packaging verify-ci-phase7 verify-ci-system verify-standalone verify-packaging verify-phase7 verify-system verify-credentials
+.PHONY: verify-overleaf verify-helium
 .PHONY: lint locks exceptions elf hygiene
 # help-group: Verification
 verify-all: ## run every verification gate
@@ -149,8 +149,7 @@ verify-ci-packaging: ## CI: lint packages and verify locks/exceptions
 	scripts/verify-packaging.sh
 
 verify-ci-phase7: ## CI: smoke-test package matrix (large suites skipped)
-	VERIFY_PHASE7_SKIP_HERMES=1 VERIFY_PHASE7_SKIP_AGENT_BROWSER=1 \
-	  scripts/verify-phase7.sh
+	VERIFY_PHASE7_SKIP_AGENT_BROWSER=1 scripts/verify-phase7.sh
 
 verify-ci-system: ## CI: run service-container checks (VM suite skipped)
 	VERIFY_SYSTEM_SKIP_VM=1 scripts/verify-system.sh
@@ -158,7 +157,7 @@ verify-ci-system: ## CI: run service-container checks (VM suite skipped)
 verify-packaging: ## packaging quality (lint, locks, exceptions, ELF)
 	scripts/verify-packaging.sh
 
-verify-phase7: ## per-package smoke (Xvfb browser/desktop, runtime imports)
+verify-phase7: ## per-package CLI and functional smoke checks
 	scripts/verify-phase7.sh
 
 verify-overleaf: ## smoke Overleaf CLI init against packaged templates
@@ -166,18 +165,6 @@ verify-overleaf: ## smoke Overleaf CLI init against packaged templates
 
 verify-system: ## service/system layer (container smoke + VM marionette tests)
 	scripts/verify-system.sh
-
-verify-browser: ## browser VM integration (Playwright + Chromium navigation)
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea tests browser) %test-under-sea-browser)'
-
-verify-camoufox: ## Camoufox controller, paired-browser and backend VM smoke
-	scripts/verify-hermes-camoufox.sh
-
-verify-helium: ## pinned no-substitutes Helium build and CLI smoke
-	scripts/verify-helium.sh
-
-verify-browser-use: ## browser-use CDP + Chromium VM smoke
-	scripts/verify-hermes-browser-use.sh
 
 verify-credentials: ## environment-gated credential/network checks
 	scripts/verify-credentials.sh
@@ -229,8 +216,7 @@ copy: ## copy a package's closure to a host: make copy HOST=user@host:2222 EXPR=
 
 # ---------------------------------------------------------------- per-component
 # help-group: Package builds
-.PHONY: sing-box dae hermes-agent hermes-agent-interfaces hermes-agent-integrations hermes-browser-backend-playwright hermes-agent-camoufox hermes-browser-backend-camoufox hermes-agent-browser-use hermes-browser-backend-browser-use
-.PHONY: hermes-agent-audio agent-browser hermes-electron-desktop
+.PHONY: sing-box dae agent-browser
 .PHONY: codex pi pi-standalone kilocode ghidra strata strata-cuda agent-cat
 .PHONY: moldflow adsk-licensing codex-session-patcher
 .PHONY: seafile seafile-server rea seaweedfs seaweedfs-rocksdb seaweedfs-full marimo marimo-extras loro opencode-v1 opencode-v2
@@ -240,38 +226,9 @@ sing-box: ## build sing-box
 dae: ## build dae
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages dae) dae)'
 
-hermes-agent: ## build the Hermes core runtime
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes) hermes-agent)'
-
-hermes-agent-interfaces: ## build the Hermes interface runtime
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes) hermes-agent-interfaces)'
-
-hermes-agent-integrations: ## build the Hermes integration runtime
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes) hermes-agent-integrations)'
-
-hermes-browser-backend-playwright: ## build the Hermes Playwright/Chromium backend
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-browser-backends) hermes-browser-backend-playwright)'
-
-hermes-agent-camoufox: ## build the Hermes Camoufox controller
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-camoufox) hermes-agent-camoufox)'
-
-hermes-browser-backend-camoufox: ## build the Hermes Camoufox browser backend
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-camoufox) hermes-browser-backend-camoufox)'
-
-hermes-agent-browser-use: ## build the Hermes browser-use runtime
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-browser-use) hermes-agent-browser-use)'
-
-hermes-browser-backend-browser-use: ## build the Hermes browser-use backend
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-browser-use) hermes-browser-backend-browser-use)'
-
-hermes-agent-audio: ## build the Hermes audio runtime
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-audio) hermes-agent-audio)'
-
-agent-browser: ## build the agent-browser CLI (embedded dashboard)
+agent-browser: ## build the agent-browser CLI
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages agent-browser) agent-browser)'
 
-hermes-electron-desktop: ## build the Hermes Electron desktop shell
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages hermes-electron) hermes-electron-desktop)'
 
 codex: ## build Codex (CLI + V8 host + voice + zsh + SDK)
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages codex) codex)'
@@ -308,9 +265,6 @@ codex-session-patcher: ## build codex-session-patcher
 
 agent-cat: ## build agent-cat (Haskell agentic workflows framework)
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages agent-cat) agent-cat)'
-
-camofox-browser: ## build the camofox-browser REST server
-	$(TM) build -L $(CURDIR)/modules --no-substitutes -e '(@ (under-sea packages camofox-browser) camofox-browser-for-hermes)'
 
 overleaf-toolkit: ## build the Overleaf deployment toolkit
 	$(TM) build -L $(CURDIR)/modules --no-substitutes -e '(@ (under-sea packages overleaf) overleaf-toolkit)'

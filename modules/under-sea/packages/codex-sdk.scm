@@ -9,7 +9,7 @@
   #:use-module (gnu packages python)
   #:use-module (under-sea packages codex)
   #:use-module (under-sea packages codex-lock)
-  #:use-module (under-sea packages hermes-node)
+  #:use-module (under-sea packages node-esbuild)
   #:use-module (under-sea packages codex-sdk-lock))
 
 (define-public codex-sdk
@@ -18,7 +18,7 @@
     (version %codex-version)
     (source %codex-source)
     (build-system gnu-build-system)
-    (native-inputs (list node python esbuild-for-hermes))
+    (native-inputs (list node python esbuild-node-0.28.1))
     (inputs (list codex))
     (arguments
       (list
@@ -43,7 +43,7 @@
                   #$(under-sea-script "build-codex-sdk-types.py")
                   "sdk/typescript" "sdk-archives" "sdk-build"
                   "--node" (which "node")
-                  "--esbuild" #$(file-append esbuild-for-hermes "/bin/esbuild")
+                  "--esbuild" #$(file-append esbuild-node-0.28.1 "/bin/esbuild")
                   "--codex-bin" #$(file-append codex "/bin/codex")
                   "--version" #$%codex-version
                   "--install-prefix" #$output)))

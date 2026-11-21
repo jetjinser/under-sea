@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hermes  # noqa: E402
+import artifacts  # noqa: E402
 
 
 def apply_artifacts(source_root, target_root, relative_paths):
@@ -17,7 +17,7 @@ def apply_artifacts(source_root, target_root, relative_paths):
         if not source.is_file():
             raise FileNotFoundError(f"prepared artifact is missing: {source}")
         files[target_root / relative] = source.read_text()
-    hermes.atomic_write_many(files)
+    artifacts.atomic_write_many(files)
 
 
 def main():
