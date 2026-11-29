@@ -74,7 +74,7 @@
             (append args (list "--version" target))))
       (list "python3" (string-append root "/scripts/update/run.py")
             "prepare" "--package" name "--version" target
-            "--workdir" workdir)))))
+            "--workdir" workdir)))
 (define (check-determinism name pkg level target workdir commit)
   (let ((checkdir (string-append workdir "-determinism")))
     (apply run-command
