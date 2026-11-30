@@ -14,6 +14,8 @@ GUIX       ?= guix
 CHANNELS   ?= channels.scm
 MANIFEST   ?= manifest.scm
 CORES      ?= 1
+# Chromium builds default to all available cores; override with HELIUM_CORES=N.
+HELIUM_CORES ?= 0
 MAX_SILENT ?= 7200
 HOST       ?=
 EXPR       ?=
@@ -35,7 +37,7 @@ help: ## list targets
 	@awk -f scripts/make-help.awk $(firstword $(MAKEFILE_LIST))
 	@echo
 	@echo "Common: make update PACKAGE=name APPLY=1 | make verify-ci | make build EXPR='(@ (under-sea packages M) P)'"
-	@echo "Variables: PACKAGE, VERSION, CANDIDATE, OUTPUT, EXPR, HOST, MANIFEST, CORES, MAX_SILENT, CHANNELS, UPDATE_WORKDIR, APPLY=1, VERIFY=1 (prepare only), SKIP_VERIFY=1 (one-command update), COMMIT=1, VM=1, ALL=1, DETERMINISM=1"
+	@echo "Variables: PACKAGE, VERSION, CANDIDATE, OUTPUT, EXPR, HOST, MANIFEST, CORES, HELIUM_CORES, MAX_SILENT, CHANNELS, UPDATE_WORKDIR, APPLY=1, VERIFY=1 (prepare only), SKIP_VERIFY=1 (one-command update), COMMIT=1, VM=1, ALL=1, DETERMINISM=1"
 
 # ---------------------------------------------------------------- verification
 .PHONY: verify-all verify verify-ci verify-ci-update verify-ci-standalone verify-ci-packaging verify-ci-phase7 verify-ci-system verify-standalone verify-packaging verify-phase7 verify-system verify-credentials
@@ -234,7 +236,7 @@ codex: ## build Codex (CLI + V8 host + voice + zsh + SDK)
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages codex) codex)'
 
 helium: ## build Helium (Chromium-based browser)
-	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages helium) helium)'
+	$(TM) build -L $(CURDIR)/modules --cores=$(HELIUM_CORES) -e '(@ (under-sea packages helium) helium)'
 
 pi: ## build the Pi CLI
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages pi) pi)'
