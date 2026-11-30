@@ -217,7 +217,7 @@ copy: ## copy a package's closure to a host: make copy HOST=user@host:2222 EXPR=
 # ---------------------------------------------------------------- per-component
 # help-group: Package builds
 .PHONY: sing-box dae agent-browser
-.PHONY: codex pi pi-standalone kilocode ghidra strata strata-cuda agent-cat
+.PHONY: codex helium pi pi-standalone kilocode ghidra strata strata-cuda agent-cat
 .PHONY: moldflow adsk-licensing codex-session-patcher
 .PHONY: seafile seafile-server rea seaweedfs seaweedfs-rocksdb seaweedfs-full marimo marimo-extras loro opencode-v1 opencode-v2
 sing-box: ## build sing-box
@@ -232,6 +232,9 @@ agent-browser: ## build the agent-browser CLI
 
 codex: ## build Codex (CLI + V8 host + voice + zsh + SDK)
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages codex) codex)'
+
+helium: ## build Helium (Chromium-based browser)
+	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages helium) helium)'
 
 pi: ## build the Pi CLI
 	$(TM) build -L $(CURDIR)/modules $(BUILD_FLAGS) -e '(@ (under-sea packages pi) pi)'
