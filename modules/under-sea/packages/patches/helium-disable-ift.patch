@@ -1,15 +1,18 @@
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
-@@ -712,8 +712,6 @@
-     "fonts/generic_font_family_settings.cc",
-     "fonts/generic_font_family_settings.h",
-     "fonts/glyph_metrics_map.h",
--    "fonts/ift/ift_patcher.cc",
+@@ -209,4 +209,3 @@ source_set("font_rust_headers") {
+   public = [
 -    "fonts/ift/ift_patcher.h",
-     "fonts/opentype/color_table_lookup.cc",
-     "fonts/opentype/color_table_lookup.h",
+     "fonts/opentype/font_format_check.h",
+   ]
+@@ -232,6 +231,5 @@ source_set("font_rust_support") {
+   public = []
+   sources = [
+     "fonts/font_custom_platform_data.cc",
+-    "fonts/ift/ift_patcher.cc",
      "fonts/opentype/font_format_check.cc",
-@@ -2241,7 +2239,6 @@
+     "fonts/web_font_decoder.cc",
+@@ -2293,7 +2291,6 @@
      "fonts/font_test.cc",
      "fonts/font_test_utilities.cc",
      "fonts/generic_font_family_settings_test.cc",

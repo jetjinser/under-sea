@@ -100,34 +100,34 @@
   ;; run the Blink performance tests, just remove everything to save ~70MiB.
   '("third_party/blink/perf_tests"))
 
-(define %chromium-version "155.0.8059.84")
-(define %helium-version "0.19.4.1")
-;; imputnet/helium pinned by the helium-linux 0.19.4.1 submodule pointer.
-(define %helium-revision "832faa7822566270e10c0d3262f702f9d0fea81f")
-(define %helium-linux-revision "cf878d4aaff58d063beada276c437ae756a142aa") ;tag 0.19.4.1
-;; Debian patches were picked for chromium 151 and stay pinned there;
-;; revisit this tag when porting the patch set to 155.
+(define %chromium-version "158.0.8127.88")
+(define %helium-version "0.22.5.1")
+;; imputnet/helium pinned by the helium-linux 0.22.5.1 submodule pointer.
+(define %helium-revision "899843543084fa1511da1cfaae0e1b944daebaca")
+(define %helium-linux-revision "a25707d6a2364eb60c120e93c0273135cdedf842") ;tag 0.22.5.1
+;; Debian patches were picked for Chromium 151 and stay pinned there;
+;; each release update checks and adapts the still-needed patches.
 (define %debian-revision "debian/151.0.7922.137-1")
 
 (define %helium-origin
   (origin
     (method git-fetch)
-    (uri (git-reference (url "https://ghfast.top/https://github.com/imputnet/helium")
+    (uri (git-reference (url "https://github.com/imputnet/helium.git")
                         (commit %helium-revision)))
     (file-name (git-file-name "helium" %helium-version))
     (sha256
      (base32
-      "0fj7my8nmpaxpisscbdzlqyfrq1lhclc50rknj4p0qdazkd9qy6b"))))
+      "1qvsyidb75pmxrwh87ps5m6b2ldb3akx2rn403a2hd691n4rmn4d"))))
 
 (define %helium-linux-origin
   (origin
     (method git-fetch)
-    (uri (git-reference (url "https://ghfast.top/https://github.com/imputnet/helium-linux")
+    (uri (git-reference (url "https://github.com/imputnet/helium-linux.git")
                         (commit %helium-linux-revision)))
     (file-name (git-file-name "helium-linux" %helium-version))
     (sha256
      (base32
-      "10pq1kpz48hmagvjcihlzv111m8l2p84m2xd6nmhgc5px5znfyhj"))))
+      "18xphlzic7m1i0sk2w7hfsnf4l38nfkxhsj9qkw6jcxyvgkanryd"))))
 
 ;; Helium-specific tree additions from helium's deps.ini; all three pin
 ;; their sha256 upstream.  They are unpacked into the chromium tree by
@@ -156,11 +156,11 @@
   (origin
     (method url-fetch)
     (uri (string-append "https://github.com/imputnet/uBlock"
-                        "/releases/download/1.75.0"
-                        "/uBlock0_1.75.0.chromium.zip"))
+                        "/releases/download/1.77.0"
+                        "/uBlock0_1.77.0.chromium.zip"))
     (sha256
      (base32
-      "1ipkggprglp9ac52najvlpvv2qw4s9dw0ix61pk79i66yxs4c8a9"))))
+      "08rwglqndqw27dym43g5ad5pn68qnzdk1w8vr3jx1554d5ajpabr"))))
 
 ;; DevTools bundles its own esbuild launcher binary (an ELF that cannot
 ;; execute inside the guix sandbox, which has no /lib64 loader).  Fetch
@@ -197,38 +197,39 @@
   (origin-file %debian-origin (string-append "/debian/patches/" name)))
 
 (define %debian-patches
-  ;; Chromium 155 with clang 22: Debian's llvm-19 series is only kept
+  ;; Chromium 158 with clang 22: Debian's llvm-19 series is only kept
   ;; where it still applies; the clang19-specific workarounds (0007,
-  ;; 0011, clang19, value-or, libcpp-headers) are gone, and the
-  ;; nodejs-main workaround moved to an adapted local patch.
-  (map debian-patch
-       '("bookworm/foreach.patch"
-         "debianization/safe-libcxx.patch"
-         "disable/enterprise-tests.patch"
-         "disable/node-version-ck.patch"
-         "disable/rustc-allow-features.patch"
-         "fixes/bytemuck.patch"
-         "fixes/gentoo-stylesheet.patch"
-         "fixes/libpng-testonly.patch"
-         "fixes/rust-clanglib.patch"
-         "llvm-19/0001-revert-v8-libm.patch"
-         "llvm-19/0002-revert-v8-libm.patch"
-         "llvm-19/0003-revert-v8-libm.patch"
-         "llvm-19/0004-revert-v8-libm.patch"
-         "llvm-19/0005-revert-v8-libm.patch"
-         "llvm-19/0009-revert-v8-libm.patch"
-         "llvm-19/clone-traits.patch"
-         "llvm-19/constexpr.patch"
-         "llvm-19/i18n-builder-enum.patch"
-         "llvm-19/const-profile.patch"
-         "llvm-19/iota.patch"
-         "llvm-19/keyfactory.patch"
-         "llvm-19/raw-ref-map-find.patch"
-         "llvm-22/ignore-for-ubsan.patch"
-         "system/openjpeg.patch"
-         "trixie/bindgen-boringssl.patch"
-         "trixie/cookie-string-view.patch"
-         "trixie/revert-v8-sanitize.patch")))
+  ;; 0011, clang19, value-or, libcpp-headers) are gone.  Chromium 158
+  ;; has adapted local versions for V8 libm, Gentoo stylesheet, i18n,
+  ;; and libpng test-only patches.
+  (append
+   (map debian-patch
+        '("bookworm/foreach.patch"
+          "debianization/safe-libcxx.patch"
+          "disable/enterprise-tests.patch"
+          "disable/node-version-ck.patch"
+          "disable/rustc-allow-features.patch"
+          "fixes/bytemuck.patch"
+          "fixes/rust-clanglib.patch"
+          "llvm-19/0001-revert-v8-libm.patch"))
+   (list (local-file
+          (assume-valid-file-name
+           (string-append %source-directory "/patches/helium-v8-libm-158.patch"))))
+   (map debian-patch
+        '("llvm-19/0003-revert-v8-libm.patch"
+          "llvm-19/0004-revert-v8-libm.patch"
+          "llvm-19/0005-revert-v8-libm.patch"
+          "llvm-19/0009-revert-v8-libm.patch"
+          "llvm-19/clone-traits.patch"
+          "llvm-19/const-profile.patch"
+          "llvm-19/iota.patch"
+          "llvm-19/keyfactory.patch"
+          "llvm-19/raw-ref-map-find.patch"
+          "llvm-22/ignore-for-ubsan.patch"
+          "system/openjpeg.patch"
+          "trixie/bindgen-boringssl.patch"
+          "trixie/cookie-string-view.patch"
+          "trixie/revert-v8-sanitize.patch"))))
 
 (define %guix-patches
   (map (lambda (patch)
@@ -250,6 +251,8 @@
         "helium-devtools-unused-vars.patch"
         "helium-skills-unused-var.patch"
         "helium-rust-prebuilt-stubs.patch"
+        "helium-rust-api-stubs.patch"
+        "helium-disable-crubit-deps.patch"
         "helium-no-fno-lifetime-dse.patch"
         "helium-disable-cbor-rust.patch"
         "helium-libcxx19-value-or.patch"
@@ -258,6 +261,9 @@
         "helium-disable-ift.patch"
         "helium-signed-web-bundles-cpp.patch"
         "helium-athm-ffi-cpp.patch"
+        "helium-gentoo-stylesheet.patch"
+        "helium-i18n-builder-enum.patch"
+        "helium-libpng-testonly.patch"
         "helium-nodejs-main.patch"
         "helium-rust-toolchain-var.patch")))
 
@@ -273,7 +279,7 @@
                         "/chromium-" %chromium-version "-base.tar.zst"))
     (sha256
      (base32
-      "1i56njrm2g5qf5pads55w2q8j7vb5hzlp7v97plzzyini2scxkw9"))))
+      "01888kavns12lg325f2s8zngpvmm9ffg9ikzilzwy07c14gsa4dp"))))
 
 (define %chromium-linux-x64-tarball-origin
   (origin
@@ -283,7 +289,7 @@
                         "/chromium-" %chromium-version "-linux-x64.tar.zst"))
     (sha256
      (base32
-      "1ydjlzx1v9vs4ny3ryhq6ll4ixhk43pyl0f2yqxfkr5gijxs1rmz"))))
+      "1imvy9qawnn0cclkiss9jzrbhscbkmg18vqb1zcfcjanary3n6ma"))))
 
 ;; The Helium source is assembled from imputnet's prepared tarballs (a
 ;; 'base' layer shared by every host plus a 'linux-x64' layer with host
@@ -763,6 +769,23 @@
             (lambda* (#:key native-inputs inputs #:allow-other-keys)
               (let ((node (search-input-file (or native-inputs inputs)
                                              "/bin/node")))
+                ;; The bundled Chromium .gn uses a newer GN setting that
+                ;; the pinned Guix GN does not recognize.  Drop only that
+                ;; optional generated-header check allowlist.
+                (invoke "sed" "-i"
+                        "-e" "/^# These are the targets to skip generated header checking by default\\./,/^]$/d"
+                        "-e" "/^# in a target fail the check, add it to no_check_generated_targets instead\\.$/d"
+                        "-e" "s/ If only the generated files$//"
+                        ".gn")
+                ;; Chromium 158 enables Crubit's C++ bindings by default
+                ;; for Chromium builds, but Guix supplies no Crubit binary.
+                ;; Keep Rust itself enabled and disable only that binding path;
+                ;; helium-rust-prebuilt-stubs.patch provides its GN labels.
+                (substitute* "build/config/rust.gni"
+                  (("enable_cpp_api_from_rust = enable_rust && build_with_chromium")
+                   "enable_cpp_api_from_rust = false")
+                  (("added_rust_stdlib_libs = \\[\\]")
+                   "added_rust_stdlib_libs = [ \"addr2line\", \"adler2\", \"gimli\", \"miniz_oxide\" ]"))
                 ;; Define the GN toolchain.
                 (setenv "AR" "llvm-ar") (setenv "NM" "llvm-nm")
                 (setenv "CC" "clang") (setenv "CXX" "clang++")

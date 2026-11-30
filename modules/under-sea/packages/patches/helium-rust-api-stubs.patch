@@ -1,0 +1,26 @@
+Description: Provide empty labels for disabled Crubit generated APIs
+ With enable_cpp_api_from_rust disabled for the Guix toolchain, Chromium's
+ generated C++ API targets do not exist. These stubs keep their dependent
+ GN targets resolvable without invoking Crubit.
+
+--- a/components/web_package/rust/BUILD.gn
++++ b/components/web_package/rust/BUILD.gn
+@@ -39,4 +39,9 @@ rust_static_library("web_package_rust_unittests") {
+     "//components/cbor/rust:cbor",
+     "//testing/rust_gtest_interop",
+   ]
+ }
++
++if (!enable_cpp_api_from_rust) {
++  group("web_package_rust_bindings") {
++  }
++}
+--- a/third_party/rust/qr_code/v2/BUILD.gn
++++ b/third_party/rust/qr_code/v2/BUILD.gn
+@@ -78,1 +78,6 @@
+ }
++
++if (!enable_cpp_api_from_rust) {
++  group("cpp_api_from_rust") {
++  }
++}

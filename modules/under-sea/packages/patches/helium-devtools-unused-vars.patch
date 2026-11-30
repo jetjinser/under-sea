@@ -10,10 +10,12 @@ index bc03059..5df601a 100644
      public_deps = _non_ts_deps + _sources_deps
    }
  
-@@ -455,6 +456,7 @@ template("ts_library") {
-     }
+@@ -457,8 +457,9 @@ template("ts_library") {
      public_inputs = filter_include(_dts_outputs, [ "*.d.ts" ]) +
                      _copied_dts_outputs + [ _tsconfig_ref_file ]
+     if (defined(invoker.public_inputs)) {
+       public_inputs += invoker.public_inputs
+     }
 +    not_needed([ "public_inputs" ])
      if (defined(invoker.public_deps)) {
        public_deps += invoker.public_deps

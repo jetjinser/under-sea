@@ -43,10 +43,7 @@ diff -ru a/chrome/updater/tools/updater_util.cc b/chrome/updater/tools/updater_u
 diff -ru a/gpu/command_buffer/service/raster_decoder.cc b/gpu/command_buffer/service/raster_decoder.cc
 --- a/gpu/command_buffer/service/raster_decoder.cc	2026-10-19 18:02:58.611575946 +0800
 +++ b/gpu/command_buffer/service/raster_decoder.cc	2026-10-19 18:02:58.612158824 +0800
-@@ -3006,7 +3006,7 @@
- 
-   auto paint_buffer_opt =
-       GetSharedMemoryAsSpan(raster_shm_id, raster_shm_offset, raster_shm_size);
+@@ -2861,1 +2861,1 @@
 -  if (paint_buffer_opt.value_or({}).empty()) {
 +  if (paint_buffer_opt.value_or(decltype(paint_buffer_opt)::value_type()).empty()) {
      LOCAL_SET_GL_ERROR(GL_INVALID_VALUE, "glRasterCHROMIUM",

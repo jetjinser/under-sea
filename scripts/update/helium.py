@@ -241,7 +241,8 @@ def candidate_review(source, candidate, discovery_evidence=None):
             changed["sha256"] = {"current": current["sha256"], "proposed": digest}
         if name in ("chromium_base", "chromium_linux_x64") and \
                 proposed["version"] != current["version"]:
-            hash_note = "not fetched; prepared-tarball review required"
+            hash_note = ("resolved locally with Guix hash" if digest else
+                         "not fetched; prepared-tarball review required")
         elif digest == current["sha256"]:
             hash_note = "unchanged; reuses current pinned Guix hash"
         elif digest:

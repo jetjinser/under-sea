@@ -1,0 +1,31 @@
+From f71f01773e427aaaf76563f1f2d24ee6ece2dce9 Mon Sep 17 00:00:00 2001
+From: Matt Jolly <kangie@gentoo.org>
+Date: Tue, 9 Sep 2025 12:44:09 +1000
+Subject: [PATCH] Include css_style_sheet.h in generated ObservableArray code
+
+Chromium 158 reformatted observable_array.py's include list; keep both
+IWYU additions from Debian's gentoo-stylesheet patch with current context.
+---
+diff --git a/third_party/blink/renderer/core/css/css_style_declaration.h b/third_party/blink/renderer/core/css/css_style_declaration.h
+--- a/third_party/blink/renderer/core/css/css_style_declaration.h
++++ b/third_party/blink/renderer/core/css/css_style_declaration.h
+@@ -23,6 +23,7 @@
+ 
+ #include "third_party/blink/renderer/core/core_export.h"
+ #include "third_party/blink/renderer/core/css/css_property_names.h"
++#include "third_party/blink/renderer/core/css/css_style_sheet.h"
+ #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
+ #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
+ #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
+diff --git a/third_party/blink/renderer/bindings/scripts/bind_gen/observable_array.py b/third_party/blink/renderer/bindings/scripts/bind_gen/observable_array.py
+--- a/third_party/blink/renderer/bindings/scripts/bind_gen/observable_array.py
++++ b/third_party/blink/renderer/bindings/scripts/bind_gen/observable_array.py
+@@ -530,6 +530,7 @@
+         [
+             component_export_header(api_component, for_testing),
+             "third_party/blink/renderer/bindings/core/v8/idl_types.h",
+             "third_party/blink/renderer/platform/bindings/observable_array.h",
++            "third_party/blink/renderer/core/css/css_style_sheet.h",
+         ]
+     )
+     source_node.accumulator.add_include_headers(

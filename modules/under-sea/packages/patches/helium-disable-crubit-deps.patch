@@ -1,0 +1,26 @@
+Description: Drop build dependencies on unavailable Crubit support libraries
+ Chromium's Rust APIs are disabled for this unbundled Guix toolchain; remove
+ the remaining unconditional Crubit group deps from targets that do not need
+ the generated bindings.
+
+--- a/third_party/blink/renderer/platform/BUILD.gn
++++ b/third_party/blink/renderer/platform/BUILD.gn
+@@ -220,8 +220,7 @@ source_set("font_rust_headers") {
+     ":platform_export",
+     "fonts:font_format_bindings",
+     "fonts:ift_patcher_bindings",
+     "//base",
+-    "//build/rust/crubit",
+     "//skia",
+     "//third_party/blink/renderer/platform/wtf",
+   ]
+@@ -2596,1 +2596,0 @@
+-    "//build/rust/crubit",
+--- a/components/qr_code_generator/BUILD.gn
++++ b/components/qr_code_generator/BUILD.gn
+@@ -38,5 +38,4 @@ source_set("qr_code_generator") {
+   sources = [ "qr_code_generator.cc" ]
+   deps = [
+-    "//build/rust/crubit",
+     "//third_party/rust/qr_code/v2:cpp_api_from_rust",
+   ]

@@ -12,16 +12,10 @@ index a6e30d7..41ef6a8 100644
  }
  
  component("cbor") {
-@@ -35,12 +36,6 @@ component("cbor") {
-     "//base",
-   ]
- 
+@@ -39,6 +39,0 @@ source_set("cbor_rust_impl") {
 -  if (!is_cronet_build) {
--    public_deps = [
+-    deps += [
 -      "//build/rust/crubit",
 -      "//components/cbor/rust:cbor_rust_bindings",
 -    ]
 -  }
- }
- 
- source_set("unit_tests") {
