@@ -19,9 +19,9 @@ class HeliumTests(unittest.TestCase):
     def test_components_are_read_from_source(self):
         result = helium.report(helium.DEFAULT_SOURCE, network=False)
         self.assertEqual(result["level"], "L3")
-        self.assertEqual(result["components"]["helium_version"], "0.19.4.1")
-        self.assertEqual(result["components"]["chromium_version"], "155.0.8059.84")
-        self.assertEqual(result["components"]["assets"]["ublock"], "1.75.0")
+        self.assertEqual(result["components"]["helium_version"], "0.22.5.1")
+        self.assertEqual(result["components"]["chromium_version"], "158.0.8127.88")
+        self.assertEqual(result["components"]["assets"]["ublock"], "1.77.0")
         self.assertIn("helium_revision", result["components"])
         self.assertEqual(len(result["component_inventory"]), 9)
         self.assertTrue(all(len(row["sha256"]) == 52
@@ -43,7 +43,7 @@ class HeliumTests(unittest.TestCase):
         urls = helium.candidate_urls(normalized)
         self.assertEqual(set(urls), {"search_engines", "onboarding", "ublock", "esbuild"})
         self.assertIn("202609082320", urls["search_engines"])
-        self.assertIn("1.75.0", urls["ublock"])
+        self.assertIn("1.77.0", urls["ublock"])
         with tempfile.TemporaryDirectory() as directory:
             resolved = helium.resolve_candidate_hashes(
                 helium.DEFAULT_SOURCE, candidate, directory)
@@ -116,7 +116,7 @@ sha256 = fedcba9876543210
         report = helium.candidate_review(helium.DEFAULT_SOURCE, candidate)
         self.assertFalse(report["chromium_changed"])
         self.assertEqual(report["changed_components"], 0)
-        self.assertIn("current `1i56njrm2g5qf5pads55w2q8j7vb5hzlp7v97plzzyini2scxkw9`",
+        self.assertIn("current `01888kavns12lg325f2s8zngpvmm9ffg9ikzilzwy07c14gsa4dp`",
                       report["markdown"])
         self.assertIn("https://github.com/imputnet/helium/commit/", report["markdown"])
 
